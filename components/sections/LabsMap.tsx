@@ -2,11 +2,18 @@
 
 import React, { useRef, useState, useCallback, useMemo, useEffect } from "react";
 import Link from "next/link";
+import { ChevronDown, X } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
 import { gsap, useGSAP } from "@/lib/gsap";
-import { Container } from "@/components/ui";
 import { useReducedMotion } from "@/components/animations";
+import { ARCH_VIEWPORT, archTransition } from "@/lib/motion";
 import { MAHARASHTRA_MAP_DATA, IsometricDistrict } from "@/data/maharashtra-map.generated";
 import { labs, LabLocation, LocationType } from "@/data/labs";
+
+const networkGroups = [
+  { type: "lab", count: 3, label: "Working Centres" },
+  { type: "service", count: 10, label: "Services Hubs" },
+] as const;
 
 const FULL_BOUNDS = MAHARASHTRA_MAP_DATA.viewBoxBounds;
 const MOBILE_DEFAULT_CAMERA = { cx: -205, cy: -35, zoom: 2.05 };
@@ -92,9 +99,8 @@ export function LabsMap() {
       const d = labDistrictMap.get(lab.districtId);
       if (!d) return;
 
-      const isFullLab = lab.type === "lab";
-      const CHIP_W = isFullLab ? 74 : 62;
-      const CHIP_H = isFullLab ? 30 : 26;
+      const chipWidth = Math.max(70, Math.ceil(lab.name.length * 6.2) + 18);
+      const chipHeight = 32;
 
       const [tx, ty] = d.pin.top;
       const offX = lab.offset?.x ?? (tx < mapCenter.x ? -110 : 110);
@@ -104,8 +110,8 @@ export function LabsMap() {
       const cx = tx + offX;
       const cy = ty + offY;
 
-      const chipX = cx - CHIP_W / 2;
-      const chipY = cy - CHIP_H / 2;
+      const chipX = cx - chipWidth / 2;
+      const chipY = cy - chipHeight / 2;
 
       // Inward-facing anchor point on chip boundary for clean leader line connection
       let leaderX = cx;
@@ -113,19 +119,19 @@ export function LabsMap() {
 
       if (Math.abs(offX) >= Math.abs(offY)) {
         // Horizontal dominance: connect to the edge facing the pin
-        leaderX = offX > 0 ? chipX : chipX + CHIP_W;
+        leaderX = offX > 0 ? chipX : chipX + chipWidth;
         leaderY = cy;
       } else {
         // Vertical dominance: connect to top or bottom edge facing the pin
         leaderX = cx;
-        leaderY = offY > 0 ? chipY : chipY + CHIP_H;
+        leaderY = offY > 0 ? chipY : chipY + chipHeight;
       }
 
       computed[lab.id] = {
         chipX,
         chipY,
-        chipW: CHIP_W,
-        chipH: CHIP_H,
+        chipW: chipWidth,
+        chipH: chipHeight,
         leaderX,
         leaderY,
         isLeft: offX < 0,
@@ -287,7 +293,7 @@ export function LabsMap() {
     const mql = window.matchMedia("(max-width: 767px)");
     const syncViewport = () => {
       if (mql.matches && cameraRef.current.zoom === MOBILE_DEFAULT_CAMERA.zoom &&
-          cameraRef.current.cx === MOBILE_DEFAULT_CAMERA.cx) {
+        cameraRef.current.cx === MOBILE_DEFAULT_CAMERA.cx) {
         cameraRef.current = { ...MOBILE_DEFAULT_CAMERA };
       }
       applyMobileViewBox();
@@ -393,7 +399,7 @@ export function LabsMap() {
       ref={sectionRef}
       id="our-labs"
       aria-labelledby="labs-heading"
-      className="relative w-full overflow-hidden py-20 sm:py-28 lg:py-36 text-white"
+      className="relative w-full overflow-hidden py-14 text-white sm:py-16"
       style={{ backgroundColor: "var(--brand-dark)" }}
     >
       {/* Background Subtle Isometric Grid Pattern */}
@@ -406,65 +412,49 @@ export function LabsMap() {
         aria-hidden="true"
       />
 
-      <Container>
-        {/* ==============================================================
-            SECTION HEADER
-        ============================================================== */}
-        <div className="relative mx-auto max-w-3xl text-center mb-8 sm:mb-12">
-          <div className="mb-6">
-            <h2
-              id="labs-heading"
-              className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-[1.15]"
-            >
-              Our Maharashtra Network
-            </h2>
+      <div className="relative mx-auto grid w-full max-w-[136rem] items-center gap-y-8 px-[clamp(1.25rem,3vw,4rem)] min-[900px]:grid-cols-[minmax(0,1fr)_minmax(0,2.15fr)] min-[900px]:gap-x-[3vw]">
+        <motion.div
+          className="min-w-0"
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={ARCH_VIEWPORT}
+          transition={archTransition(0, 0.72)}
+        >
+          <h2
+            id="labs-heading"
+            className="font-display text-[clamp(2.75rem,4.5vw,6rem)] leading-[1.02] tracking-tight text-white"
+          >
+            Our Maharashtra Network
+          </h2>
+
+          <div className="mt-7 grid grid-cols-[repeat(auto-fit,minmax(min(100%,15rem),1fr))] gap-x-6 xl:mt-10">
+            {networkGroups.map(({ type, count, label }) => (
+              <div key={type} className="row-span-2 grid grid-rows-subgrid gap-y-3 border-t border-white/20 py-4">
+                <button
+                  type="button"
+                  aria-pressed={filterType === type}
+                  onClick={() => setFilterType(current => current === type ? "all" : type)}
+                  className="group inline-flex cursor-pointer items-baseline self-start justify-self-start gap-3 rounded-sm text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+                >
+                  <span className="font-display text-[clamp(2.75rem,3vw,4rem)] leading-none tabular-nums text-accent">{count}</span>
+                  <span className="font-body text-[clamp(1.125rem,1.15vw,1.5rem)] font-semibold group-hover:text-accent group-aria-pressed:text-accent group-aria-pressed:underline group-aria-pressed:underline-offset-4">
+                    {label}
+                  </span>
+                </button>
+                <ul aria-label={label} className="grid content-start gap-y-1.5 font-body text-[clamp(1rem,1vw,1.25rem)] leading-snug text-white/85">
+                  {labs.filter(lab => lab.type === type).map(lab => (
+                    <li key={lab.id}>{lab.name}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
-
-          {/* ==============================================================
-              SIMPLIFIED LEGEND: 3 DIGITAL DENTAL LABS & 10 SERVICES HUBS
-          ============================================================== */}
-          <div className="flex items-center justify-center">
-            <div className="inline-flex flex-wrap items-center justify-center gap-2.5 sm:gap-4 px-5 py-2.5 rounded-full border border-white/20 bg-white/10 backdrop-blur-md shadow-xl text-xs sm:text-sm font-body">
-              <button
-                type="button"
-                onClick={() => setFilterType((prev) => (prev === "lab" ? "all" : "lab"))}
-                className={`inline-flex items-center gap-2 py-1 px-3 rounded-full transition-colors cursor-pointer outline-none focus-visible:ring-1 focus-visible:ring-accent ${filterType === "lab" ? "bg-accent/25 text-white font-bold" : "text-white/90 hover:text-white"
-                  }`}
-                title="Filter: 3 Digital Dental Labs (Chh. Sambhajinagar, Ahilyanagar, Pune)"
-              >
-                <span className="relative flex h-2.5 w-2.5 items-center justify-center">
-                  <span
-                    className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75"
-                    style={{ backgroundColor: "var(--accent)" }}
-                  />
-                  <span
-                    className="relative inline-flex rounded-full h-2 w-2"
-                    style={{ backgroundColor: "var(--accent)" }}
-                  />
-                </span>
-                <span className="font-semibold text-white">3 Working Centres</span>
-              </button>
-
-              <span className="text-white/40 font-light" aria-hidden="true">&amp;</span>
-
-              <button
-                type="button"
-                onClick={() => setFilterType((prev) => (prev === "service" ? "all" : "service"))}
-                className={`inline-flex items-center gap-2 py-1 px-3 rounded-full transition-colors cursor-pointer outline-none focus-visible:ring-1 focus-visible:ring-accent ${filterType === "service" ? "bg-amber-400/25 text-white font-bold" : "text-white/90 hover:text-white"
-                  }`}
-                title="Filter: 10 Services Hubs (Nashik, Jalgaon, Beed, Latur, Dharashiv, Solapur, Satara)"
-              >
-                <span className="w-2 h-2 rounded-full border border-amber-400 bg-amber-400/50 shadow-[0_0_8px_rgba(251,191,36,0.5)]" />
-                <span className="font-medium text-white/90">10 Services Hubs</span>
-              </button>
-            </div>
-          </div>
-        </div>
+        </motion.div>
 
         {/* ==============================================================
             THE ISOMETRIC MAP CANVAS
         ============================================================== */}
-        <div className="relative mx-auto w-full max-w-[1100px] mb-0">
+        <div className="relative min-w-0 w-full">
           {/* Responsive map viewport: taller Ahilyanagar-focused canvas on mobile, exact aspect on desktop */}
           <div
             ref={viewportRef}
@@ -595,10 +585,10 @@ export function LabsMap() {
                         data-cx={d.centroid[0]}
                         data-cy={d.centroid[1]}
                         className={`${isMarked
-                            ? isFullLab
-                              ? "district-lab district-lab-primary cursor-pointer transition-transform duration-200 ease-out"
-                              : "district-lab district-lab-service cursor-pointer transition-transform duration-200 ease-out"
-                            : "district-non-lab pointer-events-none"
+                          ? isFullLab
+                            ? "district-lab district-lab-primary cursor-pointer transition-transform duration-200 ease-out"
+                            : "district-lab district-lab-service cursor-pointer transition-transform duration-200 ease-out"
+                          : "district-non-lab pointer-events-none"
                           }`}
                         style={{
                           transform: isHighlighted ? "translateY(-6px)" : "translateY(0)",
@@ -701,15 +691,9 @@ export function LabsMap() {
 
                     const [tx, ty] = d.pin.top;
                     const [bx, by] = d.pin.base;
-                    const pos = labelPositions[lab.id] || {
-                      chipX: tx + 65,
-                      chipY: ty - 28,
-                      chipW: isFullLab ? 68 : 58,
-                      chipH: isFullLab ? 28 : 24,
-                      leaderX: tx + 65,
-                      leaderY: ty - 15,
-                      isLeft: false,
-                    };
+                    const pos = labelPositions[lab.id];
+                    if (!pos) return null;
+                    const badgeActive = isHighlighted || selectedLab?.id === lab.id;
 
                     const markerColor = isFullLab ? "var(--accent)" : "#F59E0B";
 
@@ -807,69 +791,43 @@ export function LabsMap() {
                           />
                         </g>
 
-                        {/* 360-Degree Positioned Label Chip */}
-                        <g
-                          className="lab-label-chip transition-all duration-200 cursor-pointer"
-                          onClick={() => handleLabSelect(lab)}
-                        >
-                          {/* Fast vector shadow rect */}
-                          <rect
-                            x={pos.chipX}
-                            y={pos.chipY + 2}
-                            width={pos.chipW}
-                            height={pos.chipH}
-                            rx="8"
-                            fill="rgba(0, 0, 0, 0.35)"
-                          />
+                        <g className="lab-label-chip cursor-pointer" onClick={() => handleLabSelect(lab)}>
                           <rect
                             x={pos.chipX}
                             y={pos.chipY}
                             width={pos.chipW}
                             height={pos.chipH}
-                            rx="8"
-                            fill={
-                              isHighlighted
-                                ? markerColor
-                                : isFullLab
-                                  ? "rgba(30, 27, 28, 0.95)"
-                                  : "rgba(24, 22, 23, 0.9)"
-                            }
-                            stroke={
-                              isHighlighted
-                                ? "var(--white)"
-                                : isFullLab
-                                  ? "var(--accent)"
-                                  : "rgba(255, 255, 255, 0.25)"
-                            }
-                            strokeWidth={isFullLab ? "1.25" : "0.75"}
+                            rx="5"
+                            fill={isFullLab ? "var(--accent-soft)" : "var(--brand-dark)"}
+                            stroke={badgeActive || isFullLab ? "var(--accent)" : "var(--brand-light)"}
+                            strokeWidth={badgeActive ? 2 : 1}
                           />
-
-                          {/* Text label with role badge */}
-                          <text
-                            x={pos.chipX + pos.chipW / 2}
-                            y={pos.chipY + (isFullLab ? 13 : 12)}
-                            fontFamily="var(--font-body), sans-serif"
-                            fontSize={isFullLab ? "7" : "6.5"}
-                            fontWeight="800"
-                            fill={isHighlighted ? "var(--on-accent)" : isFullLab ? "var(--accent)" : "#FBBF24"}
-                            textAnchor="middle"
-                            letterSpacing="0.08em"
-                          >
-                            {isFullLab ? "LAB" : "SERVICE"}
-                          </text>
-
-                          <text
-                            x={pos.chipX + pos.chipW / 2}
-                            y={pos.chipY + (isFullLab ? 23 : 20)}
-                            fontFamily="var(--font-body), sans-serif"
-                            fontSize={isFullLab ? "9" : "8"}
-                            fontWeight="700"
-                            fill={isHighlighted ? "var(--on-accent)" : "var(--white)"}
-                            textAnchor="middle"
-                            letterSpacing="0.02em"
-                          >
-                            {lab.name}
-                          </text>
+                          <g pointerEvents="none" fontFamily="var(--font-body), sans-serif">
+                            <text
+                              x={pos.chipX + 9}
+                              y={pos.chipY + 14}
+                              fontSize="11"
+                              fontWeight="700"
+                              fill={isFullLab ? "var(--ink)" : "var(--white)"}
+                            >
+                              {lab.name}
+                            </text>
+                            <path
+                              d={`M${pos.chipX + 10} ${pos.chipY + 24}h7`}
+                              stroke={isFullLab ? "var(--accent-deep)" : markerColor}
+                              strokeWidth="2"
+                              strokeLinecap="round"
+                            />
+                            <text
+                              x={pos.chipX + 21}
+                              y={pos.chipY + 26.5}
+                              fontSize="7.5"
+                              fontWeight="500"
+                              fill={isFullLab ? "var(--ink-muted)" : "var(--line)"}
+                            >
+                              {isFullLab ? "Digital lab" : "Service hub"}
+                            </text>
+                          </g>
                         </g>
                       </g>
                     );
@@ -905,101 +863,85 @@ export function LabsMap() {
             </svg>
           </div>
 
+          {/* Light faded blur behind floating desktop detail popup */}
+          <AnimatePresence>
+            {selectedLab && (
+              <motion.div
+                key="labs-card-backdrop"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={archTransition(0, 0.22)}
+                onClick={() => setSelectedLab(null)}
+                aria-hidden="true"
+                className="hidden md:block absolute inset-0 z-10 rounded-2xl bg-brand-dark/35 backdrop-blur-[1px] cursor-pointer"
+              />
+            )}
+          </AnimatePresence>
+
           {/* Interactive Detail Card (Docked cleanly below map on mobile, floating overlay on desktop) */}
-          {selectedLab && (
-            <div
-              ref={cardRef}
-              role="dialog"
-              aria-label={`Details for ${selectedLab.name}`}
-              className="relative mt-4 md:mt-0 md:absolute md:top-4 md:right-4 z-20 w-full md:w-84 max-w-full rounded-2xl p-5 shadow-2xl border border-white/20 transition-all duration-300 animate-in fade-in slide-in-from-top-2"
-              style={{ backgroundColor: "rgba(26, 23, 24, 0.96)" }}
-            >
-                <div className="flex items-start justify-between gap-3 mb-3">
+          <AnimatePresence mode="wait">
+            {selectedLab && (
+              <motion.div
+                key={selectedLab.id}
+                ref={cardRef}
+                role="dialog"
+                aria-label={`Details for ${selectedLab.name}`}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 8 }}
+                transition={archTransition(0, 0.25)}
+                className="relative z-20 mt-4 w-full rounded-2xl border border-line bg-surface p-5 font-body text-ink shadow-card sm:p-6 md:absolute md:top-4 md:right-4 md:mt-0 md:max-w-[23rem]"
+              >
+                <div className="flex items-start justify-between gap-3">
                   <div>
-                    <span
-                      className={`inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full mb-1.5 font-body ${selectedLab.type === "lab"
-                          ? "bg-accent/20 text-accent border border-accent/40"
-                          : "bg-amber-500/20 text-amber-300 border border-amber-400/40"
-                        }`}
-                    >
-                      {selectedLab.type === "lab" ? "Digital Dental Lab" : "Services Hub"}
-                    </span>
-                    <h3 className="font-display text-xl font-bold text-white">
+                    <p className="mb-1.5 text-xs font-semibold text-accent-deep">
+                      {selectedLab.type === "lab" ? "Digital dental lab" : "Service hub"}
+                    </p>
+                    <h3 className="font-display text-[1.875rem] leading-[1.08] tracking-tight">
                       {selectedLab.name}
                     </h3>
-                    <p className="text-xs text-white/60 font-body mt-0.5">
-                      {selectedLab.tagline}
-                    </p>
                   </div>
                   <button
+                    type="button"
                     onClick={() => setSelectedLab(null)}
                     aria-label="Close details"
-                    className="p-1 rounded-full text-white/60 hover:text-white hover:bg-white/10 transition-colors"
+                    className="grid size-8 shrink-0 cursor-pointer place-items-center rounded-full text-ink-muted hover:bg-surface-alt hover:text-ink focus-visible:outline-2 focus-visible:outline-accent-deep"
                   >
-                    <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                      <line x1="18" y1="6" x2="6" y2="18" />
-                      <line x1="6" y1="6" x2="18" y2="18" />
-                    </svg>
+                    <X size={18} aria-hidden="true" />
                   </button>
                 </div>
+                <p className="mt-2 text-sm leading-relaxed text-ink-muted">{selectedLab.tagline}</p>
 
-                {/* Capabilities pills */}
-                {selectedLab.capabilities && selectedLab.capabilities.length > 0 && (
-                  <div className="mb-3.5 flex flex-wrap gap-1.5">
-                    {selectedLab.capabilities.map((cap, i) => (
-                      <span
-                        key={i}
-                        className="text-[10px] px-2 py-0.5 rounded-md bg-white/10 text-white/80 font-body"
-                      >
-                        {cap}
-                      </span>
-                    ))}
-                  </div>
+                <dl className="mt-4 grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2 border-t border-line pt-4 text-sm leading-relaxed">
+                  <dt className="text-ink-muted">Address</dt>
+                  <dd>{selectedLab.address}</dd>
+                  <dt className="text-ink-muted">Hours</dt>
+                  <dd>{selectedLab.hours}</dd>
+                </dl>
+
+                {selectedLab.capabilities.length > 0 && (
+                  <details className="group mt-4 border-y border-line text-sm">
+                    <summary className="flex cursor-pointer list-none items-center justify-between gap-3 py-2.5 font-medium focus-visible:outline-2 focus-visible:outline-accent-deep [&::-webkit-details-marker]:hidden">
+                      {selectedLab.type === "lab" ? "Lab capabilities" : "Hub services"}
+                      <ChevronDown size={15} aria-hidden="true" className="group-open:rotate-180" />
+                    </summary>
+                    <ul className="grid gap-1 pb-3 text-ink-muted">
+                      {selectedLab.capabilities.map(capability => <li key={capability}>{capability}</li>)}
+                    </ul>
+                  </details>
                 )}
-
-                <div className="space-y-2 text-xs text-white/80 font-body mb-4 pt-2 border-t border-white/10">
-                  <div className="flex items-start gap-2.5">
-                    <svg className="w-4 h-4 text-accent shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
-                      <circle cx="12" cy="10" r="3" />
-                    </svg>
-                    <span>{selectedLab.address}</span>
-                  </div>
-
-                  <div className="flex items-center gap-2.5">
-                    <svg className="w-4 h-4 text-accent shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                      <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z" />
-                    </svg>
-                    <a
-                      href={`tel:${selectedLab.phone.replace(/[^+\d]/g, "")}`}
-                      className="text-accent hover:underline font-medium"
-                    >
-                      {selectedLab.phone}
-                    </a>
-                  </div>
-
-                  <div className="flex items-center gap-2.5">
-                    <svg className="w-4 h-4 text-accent shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                      <circle cx="12" cy="12" r="10" />
-                      <polyline points="12 6 12 12 16 14" />
-                    </svg>
-                    <span>{selectedLab.hours}</span>
-                  </div>
-                </div>
-
-                <div className="pt-2 border-t border-white/10 flex justify-between items-center text-[11px] text-white/50">
-                  <span>Press Esc to close</span>
-                  <Link
-                    href="/contact"
-                    className="text-accent font-semibold hover:underline inline-flex items-center gap-1"
-                  >
-                    Contact location &rarr;
-                  </Link>
-                </div>
-              </div>
+                <Link
+                  href="/contact"
+                  className="mt-4 inline-block text-sm font-semibold text-accent-deep underline decoration-1 underline-offset-4 hover:text-ink"
+                >
+                  Contact Us
+                </Link>
+              </motion.div>
             )}
+          </AnimatePresence>
         </div>
-      </Container>
+      </div>
     </section>
   );
 }

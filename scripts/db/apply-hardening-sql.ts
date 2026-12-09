@@ -116,6 +116,12 @@ async function applyHardeningSql() {
           GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE media TO guruom_app;
           GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE post_media TO guruom_app;
           GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE media_deletions TO guruom_app;
+          GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE videos TO guruom_app;
+          GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE post_videos TO guruom_app;
+          GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE gallery_cards TO guruom_app;
+          GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE home_image_slots TO guruom_app;
+          GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE contact_directory TO guruom_app;
+          GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE contact_metrics TO guruom_app;
           
           -- Append-only for audit_log and security_events: no UPDATE, no DELETE
           GRANT SELECT, INSERT ON TABLE audit_log TO guruom_app;

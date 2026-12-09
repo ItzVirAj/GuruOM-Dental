@@ -56,7 +56,7 @@ export async function generateMetadata({
       permanentRedirect(`/blog/${historicalSlug}`);
     }
     return {
-      title: "Article Not Found | GuruOm Dental",
+      title: "Article Not Found",
     };
   }
 
@@ -65,7 +65,7 @@ export async function generateMetadata({
     : `${siteConfig.url}/images/og-default.jpg`;
 
   return {
-    title: `${post.title} | GuruOm Dental Journal`,
+    title: post.title,
     description: post.excerpt,
     openGraph: {
       title: post.title,
@@ -327,7 +327,7 @@ export default async function BlogPostPage({ params }: PostPageProps) {
                     href="/contact"
                     className="inline-flex w-full items-center justify-center rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-on-accent hover:bg-white transition-colors"
                   >
-                    Contact the clinic
+                    Contact Us
                   </Link>
 
                   {relatedService && (

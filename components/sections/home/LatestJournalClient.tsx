@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, Clock, Calendar, Play, BookOpen, Video } from "lucide-react";
 import type { PublicBlogPost } from "@/src/server/blog/types";
 import type { PublicVideoDTO } from "@/src/server/videos/queries";
@@ -12,6 +13,7 @@ import cloudinaryLoader from "@/src/lib/media/cloudinary-loader";
 import { Badge } from "@/components/ui/Badge";
 import { Container } from "@/components/ui/Container";
 import { VideoFacade } from "@/components/video/VideoFacade";
+import { ARCH_EASE, ARCH_VIEWPORT, archTransition } from "@/lib/motion";
 
 export interface LatestJournalClientProps {
   posts: PublicBlogPost[];
@@ -38,7 +40,11 @@ export const LatestJournalClient: React.FC<LatestJournalClientProps> = ({
     >
       <Container>
         {/* Header */}
-        <div
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={ARCH_VIEWPORT}
+          transition={archTransition(0, 0.72)}
           className={`flex flex-col lg:flex-row lg:items-end justify-between gap-4 lg:gap-6 ${
             hasTabs ? "mb-5 lg:mb-14" : "pb-6 border-b border-line lg:border-b-0 lg:pb-0 mb-6 lg:mb-14"
           }`}
@@ -91,13 +97,20 @@ export const LatestJournalClient: React.FC<LatestJournalClientProps> = ({
                 aria-selected={mobileTab === "articles"}
                 aria-controls="journal-articles-panel"
                 onClick={() => setMobileTab("articles")}
-                className={`pb-2.5 min-h-[44px] text-sm font-semibold border-b-2 transition-colors cursor-pointer ${
+                className={`relative pb-2.5 min-h-[44px] text-sm font-semibold transition-colors cursor-pointer ${
                   mobileTab === "articles"
-                    ? "border-accent text-ink"
-                    : "border-transparent text-ink-muted hover:text-ink"
+                    ? "text-ink"
+                    : "text-ink-muted hover:text-ink"
                 }`}
               >
                 Articles ({posts.length})
+                {mobileTab === "articles" && (
+                  <motion.span
+                    layoutId="journal-mobile-tab-line"
+                    transition={{ duration: 0.28, ease: ARCH_EASE }}
+                    className="absolute inset-x-0 bottom-0 h-0.5 bg-accent"
+                  />
+                )}
               </button>
               <button
                 type="button"
@@ -105,17 +118,24 @@ export const LatestJournalClient: React.FC<LatestJournalClientProps> = ({
                 aria-selected={mobileTab === "video"}
                 aria-controls="journal-video-panel"
                 onClick={() => setMobileTab("video")}
-                className={`pb-2.5 min-h-[44px] text-sm font-semibold border-b-2 transition-colors cursor-pointer ${
+                className={`relative pb-2.5 min-h-[44px] text-sm font-semibold transition-colors cursor-pointer ${
                   mobileTab === "video"
-                    ? "border-accent text-ink"
-                    : "border-transparent text-ink-muted hover:text-ink"
+                    ? "text-ink"
+                    : "text-ink-muted hover:text-ink"
                 }`}
               >
                 Featured Video
+                {mobileTab === "video" && (
+                  <motion.span
+                    layoutId="journal-mobile-tab-line"
+                    transition={{ duration: 0.28, ease: ARCH_EASE }}
+                    className="absolute inset-x-0 bottom-0 h-0.5 bg-accent"
+                  />
+                )}
               </button>
             </div>
           )}
-        </div>
+        </motion.div>
 
         {/* Content Layout */}
         <div
@@ -137,8 +157,12 @@ export const LatestJournalClient: React.FC<LatestJournalClientProps> = ({
             >
               {/* 1 Large Lead Post */}
               {leadPost && (
-                <article
-                  className={`group flex flex-col pb-5 border-b border-line lg:pb-0 lg:rounded-3xl lg:bg-surface/40 lg:border lg:border-line overflow-hidden lg:shadow-soft transition-all duration-300 lg:hover:shadow-card lg:hover:border-brand/40 ${
+                <motion.article
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={ARCH_VIEWPORT}
+                  transition={archTransition(0.06, 0.72)}
+                  className={`group flex flex-col pb-5 border-b border-line lg:pb-0 lg:rounded-3xl lg:bg-surface/40 lg:border lg:border-line overflow-hidden lg:shadow-soft transition-[border-color,box-shadow] duration-300 lg:hover:shadow-card lg:hover:border-brand/40 ${
                     video ? "" : "lg:col-span-2"
                   }`}
                 >
@@ -221,14 +245,18 @@ export const LatestJournalClient: React.FC<LatestJournalClientProps> = ({
                       </div>
                     </div>
                   </Link>
-                </article>
+                </motion.article>
               )}
 
               {/* Secondary Posts: Clean Typographic Index on mobile, Thumbnail Card on desktop */}
-              {secondaryPosts.map((post) => (
-                <article
+              {secondaryPosts.map((post, idx) => (
+                <motion.article
                   key={post.slug}
-                  className="group flex items-center justify-between gap-3.5 py-4 border-b border-line lg:rounded-2xl lg:bg-surface/30 lg:border lg:border-line lg:overflow-hidden lg:p-4 lg:gap-4 lg:shadow-soft transition-all duration-300 lg:hover:shadow-card lg:hover:border-brand/40"
+                  initial={{ opacity: 0, y: 14 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={ARCH_VIEWPORT}
+                  transition={archTransition(0.08 * (idx + 1), 0.62)}
+                  className="group flex items-center justify-between gap-3.5 py-4 border-b border-line lg:rounded-2xl lg:bg-surface/30 lg:border lg:border-line lg:overflow-hidden lg:p-4 lg:gap-4 lg:shadow-soft transition-[border-color,box-shadow] duration-300 lg:hover:shadow-card lg:hover:border-brand/40"
                 >
                   <div className="hidden lg:block relative w-36 h-28 shrink-0 rounded-xl overflow-hidden bg-surface-alt">
                     {post.coverMedia ? (
@@ -299,7 +327,7 @@ export const LatestJournalClient: React.FC<LatestJournalClientProps> = ({
                   >
                     <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                   </Link>
-                </article>
+                </motion.article>
               ))}
 
               <div className="pt-5 lg:hidden">
@@ -316,8 +344,12 @@ export const LatestJournalClient: React.FC<LatestJournalClientProps> = ({
 
           {/* Right Column: Dark Cinema Card on mobile tab, Soft Light Card on desktop */}
           {video && (
-            <div
+            <motion.div
               id="journal-video-panel"
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={ARCH_VIEWPORT}
+              transition={archTransition(0.14, 0.72)}
               className={`${
                 posts.length > 0 && mobileTab !== "video" ? "hidden lg:flex" : "flex"
               } lg:col-span-5 xl:col-span-5 flex-col`}
@@ -366,7 +398,7 @@ export const LatestJournalClient: React.FC<LatestJournalClientProps> = ({
                   </Link>
                 </div>
               </div>
-            </div>
+            </motion.div>
           )}
         </div>
       </Container>

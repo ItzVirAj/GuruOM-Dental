@@ -3,6 +3,7 @@
 import React, { createContext, useContext, useEffect, useState, useRef } from "react";
 import { usePathname } from "next/navigation";
 import Lenis from "lenis";
+import { MotionConfig } from "framer-motion";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 
 // Context to expose the active Lenis instance to components, modals, and nav links
@@ -123,8 +124,10 @@ export default function SmoothScroll({ children }: SmoothScrollProps) {
   }, [pathname]);
 
   return (
-    <LenisContext.Provider value={lenisInstance}>
-      {children}
-    </LenisContext.Provider>
+    <MotionConfig reducedMotion="user">
+      <LenisContext.Provider value={lenisInstance}>
+        {children}
+      </LenisContext.Provider>
+    </MotionConfig>
   );
 }

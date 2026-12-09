@@ -1,10 +1,10 @@
 "use client";
 
-import React, { useRef } from "react";
+import React from "react";
+import { motion } from "framer-motion";
 import { MessageSquare, ClipboardCheck, Sparkles, HeartHandshake } from "lucide-react";
 import { Container } from "@/components/ui/Container";
-import { Eyebrow } from "@/components/ui/Eyebrow";
-import { gsap, useGSAP } from "@/lib/gsap";
+import { ARCH_VIEWPORT, archTransition } from "@/lib/motion";
 
 const steps = [
   {
@@ -38,87 +38,68 @@ const steps = [
 ];
 
 export function ServicesVisitSteps() {
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  useGSAP(
-    () => {
-      if (!containerRef.current) return;
-      const prefersReducedMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-      ).matches;
-      if (prefersReducedMotion) return;
-
-      const cards = containerRef.current.querySelectorAll(".visit-step-card");
-      gsap.fromTo(
-        cards,
-        { opacity: 0, y: 24 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.6,
-          stagger: 0.12,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: containerRef.current,
-            start: "top 80%",
-          },
-        }
-      );
-    },
-    { scope: containerRef }
-  );
-
   return (
     <section
       aria-labelledby="visit-steps-heading"
-      className="py-16 sm:py-20 lg:py-24 bg-surface border-y border-line"
+      className="py-20 sm:py-28 bg-brand-dark text-white"
     >
       <Container>
-        <div className="max-w-2xl mb-12 sm:mb-16">
-          <Eyebrow variant="dot" color="accent">
-            The Patient Journey
-          </Eyebrow>
-          <h2
-            id="visit-steps-heading"
-            className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-ink tracking-tight mt-2"
-          >
-            How a visit works.
-          </h2>
-          <p className="text-sm sm:text-base text-ink-muted mt-3 font-body leading-relaxed">
-            From your very first consultation to your final follow-up, every step is
-            structured for complete clarity, clinical safety, and gentle comfort.
-          </p>
-        </div>
-
-        <div
-          ref={containerRef}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
+        {/* Asymmetric Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={ARCH_VIEWPORT}
+          transition={archTransition(0, 0.7)}
+          className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end pb-10 sm:pb-14 border-b border-white/15"
         >
-          {steps.map((item) => {
+          <div className="lg:col-span-7">
+            <p className="font-aileron text-sm sm:text-base font-semibold text-accent mb-2">
+              The Patient Journey
+            </p>
+            <h2
+              id="visit-steps-heading"
+              className="font-display text-3xl sm:text-4xl lg:text-5xl tracking-[-0.035em] text-white leading-[1.08]"
+            >
+              How a visit works.
+            </h2>
+          </div>
+          <div className="lg:col-span-5">
+            <p className="font-body text-body text-white/75 leading-relaxed">
+              From your very first consultation to your final follow-up, every step is
+              structured for complete clarity, clinical safety, and gentle comfort.
+            </p>
+          </div>
+        </motion.div>
+
+        {/* 4-Column Architectural Step Table */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-white/15 border-b border-white/15">
+          {steps.map((item, idx) => {
             const Icon = item.icon;
             return (
-              <div
+              <motion.div
                 key={item.step}
-                className="visit-step-card relative flex flex-col justify-between p-6 sm:p-7 rounded-2xl bg-white border border-line shadow-soft transition-all duration-300 hover:border-brand/40 hover:-translate-y-1 hover:shadow-card"
+                initial={{ opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={ARCH_VIEWPORT}
+                transition={archTransition(idx * 0.08, 0.62)}
+                className="py-8 md:py-10 md:px-6 lg:px-7 first:md:pl-0 last:md:pr-0 flex flex-col justify-between gap-6"
               >
                 <div>
-                  <div className="flex items-center justify-between mb-5">
-                    <span className="font-display text-xs font-bold uppercase tracking-widest text-brand px-2.5 py-1 rounded-full bg-brand/10">
-                      Step {item.step}
+                  <div className="flex items-center justify-between mb-6 pb-4 border-b border-white/10">
+                    <span className="font-display text-2xl text-accent">
+                      {item.step}
                     </span>
-                    <div className="w-10 h-10 rounded-xl bg-surface flex items-center justify-center text-brand border border-line">
-                      <Icon className="w-5 h-5" aria-hidden="true" />
-                    </div>
+                    <Icon className="w-5 h-5 text-white/70" aria-hidden="true" />
                   </div>
 
-                  <h3 className="font-display text-lg font-bold text-ink mb-2">
+                  <h3 className="font-display text-2xl tracking-[-0.02em] text-white mb-3">
                     {item.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-ink-muted leading-relaxed font-body">
+                  <p className="font-body text-sm sm:text-base text-white/75 leading-relaxed">
                     {item.description}
                   </p>
                 </div>
-              </div>
+              </motion.div>
             );
           })}
         </div>
@@ -126,4 +107,3 @@ export function ServicesVisitSteps() {
     </section>
   );
 }
-

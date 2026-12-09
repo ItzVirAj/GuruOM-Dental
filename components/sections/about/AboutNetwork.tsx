@@ -1,10 +1,11 @@
 "use client";
 
-import React, { useRef } from "react";
+import React from "react";
+import { motion } from "framer-motion";
 import { Container } from "@/components/ui/Container";
-import { Eyebrow } from "@/components/ui/Eyebrow";
-import { Building2, MapPin, CheckCircle2, Globe } from "lucide-react";
-import { gsap, useGSAP } from "@/lib/gsap";
+import { Building2, MapPin, Globe } from "lucide-react";
+import { Counter } from "@/components/animations/Counter";
+import { ARCH_VIEWPORT, archTransition } from "@/lib/motion";
 
 const workingCentres = [
   {
@@ -61,133 +62,126 @@ const serviceCities = [
 ];
 
 export const AboutNetwork: React.FC = () => {
-  const sectionRef = useRef<HTMLElement>(null);
-
-  useGSAP(
-    () => {
-      const prefersReducedMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-      ).matches;
-      if (prefersReducedMotion || !sectionRef.current) return;
-
-      gsap.fromTo(
-        ".network-card-anim",
-        { opacity: 0, y: 30 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.8,
-          stagger: 0.12,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top 80%",
-            toggleActions: "play none none none",
-            once: true,
-          },
-        }
-      );
-    },
-    { scope: sectionRef }
-  );
-
   return (
-    <section
-      ref={sectionRef}
-      className="relative bg-surface py-20 sm:py-28 lg:py-32 border-b border-line/60"
-    >
+    <section className="relative bg-surface py-20 sm:py-28 lg:py-32 border-b border-line">
       <Container>
-        {/* Header */}
-        <div className="max-w-3xl mx-auto text-center mb-16 sm:mb-20">
-          <div className="inline-flex justify-center mb-4">
-            <Eyebrow variant="dot" color="accent">
+        {/* Asymmetric Header Spread */}
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={ARCH_VIEWPORT}
+          transition={archTransition(0, 0.72)}
+          className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end pb-10 sm:pb-14 border-b border-line"
+        >
+          <div className="lg:col-span-7">
+            <p className="font-aileron text-sm sm:text-base font-semibold text-accent-deep mb-2">
               Geographic Presence
-            </Eyebrow>
+            </p>
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl tracking-[-0.035em] text-ink leading-[1.08]">
+              Our Working Centres &amp; Statewide Reach
+            </h2>
           </div>
-          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-ink mb-6">
-            Our Working Centres & Statewide Reach
-          </h2>
-          <p className="font-body text-base sm:text-lg text-ink-muted leading-relaxed">
-            With 3 dedicated digital laboratory facilities and an active logistics
-            network serving clinicians across more than 30 cities in Maharashtra.
-          </p>
-        </div>
+          <div className="lg:col-span-5">
+            <p className="font-body text-body text-ink-muted leading-relaxed">
+              With 3 dedicated digital laboratory facilities and an active logistics
+              network serving clinicians across more than 30 cities in Maharashtra.
+            </p>
+          </div>
+        </motion.div>
 
-        {/* 3 Working Centres Cards */}
-        <div className="mb-14">
-          <h3 className="font-display text-xl sm:text-2xl font-bold text-ink mb-6 flex items-center gap-2.5">
-            <Building2 className="w-5 h-5 text-accent" />
-            Our 3 Working Dental Lab Centres
-          </h3>
+        {/* Two-Part Architectural Layout: Centres Directory + City Matrix */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 pt-10 sm:pt-14 items-start">
+          {/* Left: 3 Working Lab Centres Index */}
+          <div className="lg:col-span-6">
+            <h3 className="font-display text-2xl text-ink pb-4 border-b border-line flex items-center gap-2.5">
+              <Building2 className="w-5 h-5 text-accent-deep shrink-0" aria-hidden="true" />
+              <span>Our 3 Working Dental Lab Centres</span>
+            </h3>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-            {workingCentres.map((centre, idx) => (
-              <div
-                key={idx}
-                className="network-card-anim group rounded-3xl bg-white border border-line/70 p-6 sm:p-8 shadow-card hover:shadow-float hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="font-display text-2xl font-bold text-ink">
-                      {centre.city}
+            <div className="divide-y divide-line">
+              {workingCentres.map((centre, idx) => (
+                <motion.article
+                  key={centre.city}
+                  initial={{ opacity: 0, y: 14 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={ARCH_VIEWPORT}
+                  transition={archTransition(idx * 0.08, 0.65)}
+                  className="py-6 sm:py-7"
+                >
+                  <div className="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+                    <h4 className="font-display text-2xl text-ink">{centre.city}</h4>
+                    <span className="font-aileron text-xs sm:text-sm font-semibold text-accent-deep">
+                      {centre.badge}
                     </span>
-                    <span className="w-2.5 h-2.5 rounded-full bg-accent" />
                   </div>
-
-                  <span className="inline-block text-[11px] font-mono font-bold tracking-wider text-accent-deep bg-accent-soft px-3 py-1 rounded-full mb-3">
-                    {centre.badge}
-                  </span>
-
-                  <h4 className="font-display font-semibold text-brand text-base mb-2">
+                  <p className="font-aileron text-sm font-semibold text-brand mb-2">
                     {centre.title}
-                  </h4>
-
-                  <p className="font-body text-xs sm:text-sm text-ink-muted leading-relaxed mb-6">
+                  </p>
+                  <p className="font-body text-sm text-ink-muted leading-relaxed mb-3">
                     {centre.description}
                   </p>
-                </div>
-
-                <div className="pt-4 border-t border-line/60 text-[11px] font-body text-ink-muted flex items-start gap-1.5">
-                  <MapPin className="w-3.5 h-3.5 text-accent shrink-0 mt-0.5" />
-                  <span>{centre.address}</span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Services Across 30+ Cities Strip */}
-        <div className="rounded-3xl bg-white border border-line/70 p-8 sm:p-10 shadow-soft">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-            <div>
-              <h3 className="font-display text-xl sm:text-2xl font-bold text-ink flex items-center gap-2">
-                <Globe className="w-5 h-5 text-accent" />
-                Services Across Maharashtra
-              </h3>
-              <p className="font-body text-xs sm:text-sm text-ink-muted mt-1">
-                Collaborating with over 800+ dental surgeons across 30+ cities for
-                digital impressions, DMLS frameworks, and precision prosthetics.
-              </p>
+                  <p className="font-body text-xs text-ink-muted flex items-start gap-1.5">
+                    <MapPin className="w-3.5 h-3.5 text-accent-deep shrink-0 mt-0.5" aria-hidden="true" />
+                    <span>{centre.address}</span>
+                  </p>
+                </motion.article>
+              ))}
             </div>
-            <span className="shrink-0 text-xs font-mono font-bold text-accent-deep bg-accent-soft px-3 py-1.5 rounded-full border border-accent/20">
-              30+ Cities Statewide
-            </span>
           </div>
 
-          <div className="flex flex-wrap gap-2 pt-2">
-            {serviceCities.map((city, idx) => (
-              <span
-                key={idx}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-surface text-ink text-xs font-medium border border-line/60 hover:border-accent/40 hover:bg-surface-alt transition-colors"
-              >
-                <CheckCircle2 className="w-3 h-3 text-accent" />
-                {city}
+          {/* Right: Statewide Network Figures & 30+ Cities */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={ARCH_VIEWPORT}
+            transition={archTransition(0.1, 0.7)}
+            className="lg:col-span-6 bg-white border border-line rounded-sm p-6 sm:p-10"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-3 pb-6 border-b border-line">
+              <h3 className="font-display text-2xl text-ink flex items-center gap-2.5">
+                <Globe className="w-5 h-5 text-accent-deep shrink-0" aria-hidden="true" />
+                <span>Services Across Maharashtra</span>
+              </h3>
+              <span className="font-aileron text-xs sm:text-sm font-semibold text-accent-deep">
+                30+ Cities Statewide
               </span>
-            ))}
-            <span className="inline-flex items-center px-3 py-1.5 rounded-xl bg-accent-soft text-accent-deep text-xs font-semibold border border-accent/20">
-              + 10 more regional towns
-            </span>
-          </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-6 py-6 border-b border-line">
+              <div>
+                <div className="font-display text-3xl sm:text-4xl text-ink">
+                  <Counter value="800" suffix="+" duration={1.1} />
+                </div>
+                <p className="font-body text-xs text-ink-muted mt-1">Partner dental surgeons</p>
+              </div>
+              <div>
+                <div className="font-display text-3xl sm:text-4xl text-accent-deep">
+                  <Counter value="30" suffix="+" duration={1.0} />
+                </div>
+                <p className="font-body text-xs text-ink-muted mt-1">Cities connected statewide</p>
+              </div>
+            </div>
+
+            <p className="font-body text-sm text-ink-muted leading-relaxed py-5">
+              Collaborating with over 800+ dental surgeons across 30+ cities for
+              digital impressions, DMLS frameworks, and precision prosthetics.
+            </p>
+
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-2.5 pt-2">
+              {serviceCities.map((city) => (
+                <span
+                  key={city}
+                  className="font-body text-sm text-ink flex items-center gap-2"
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-accent shrink-0" aria-hidden="true" />
+                  <span>{city}</span>
+                </span>
+              ))}
+              <span className="font-aileron text-xs sm:text-sm font-semibold text-accent-deep col-span-2 sm:col-span-3 pt-2">
+                + 10 more regional towns
+              </span>
+            </div>
+          </motion.div>
         </div>
       </Container>
     </section>

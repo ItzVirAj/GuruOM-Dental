@@ -356,7 +356,7 @@ export const LegalLayout: React.FC<LegalLayoutProps> = ({
 
                 <div className="flex flex-col sm:flex-row gap-3 shrink-0">
                   <Button href="/contact" variant="primary" size="md">
-                    Contact Clinic
+                    Contact Us
                   </Button>
                   <Button href={otherDocument.href} variant="ghost" size="md" showIcon={false}>
                     {otherDocument.title}

@@ -18,7 +18,7 @@ interface VideosPageProps {
 }
 
 export const metadata: Metadata = {
-  title: "Clinical Video Library & Patient Demonstrations | GuruOm Dental",
+  title: "Clinical Video Library & Patient Demonstrations",
   description:
     "Watch patient education walkthroughs, oral hygiene guides, and advanced clinical dental treatment demonstrations from specialist doctors at GuruOm Dental.",
   openGraph: {

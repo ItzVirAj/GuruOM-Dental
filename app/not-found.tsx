@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Home, Stethoscope, Calendar, Phone } from "lucide-react";
+import { Home, Stethoscope, Phone } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/animations/Reveal";
 
 export const metadata: Metadata = {
-  title: "404 - Page Not Found | GuruOm Dental",
+  title: "404 - Page Not Found",
   description: "The requested page could not be found. Return to GuruOm Dental home.",
   robots: {
     index: false,
@@ -55,18 +55,11 @@ export default function NotFound() {
                 <span>Services</span>
               </Link>
               <Link
-                href="/appointment"
-                className="flex items-center justify-center gap-1.5 p-3 rounded-xl border border-line bg-surface/50 hover:bg-surface hover:border-brand/40 text-ink transition-all"
-              >
-                <Calendar className="w-3.5 h-3.5 text-brand" />
-                <span>Book Visit</span>
-              </Link>
-              <Link
                 href="/contact"
                 className="flex items-center justify-center gap-1.5 p-3 rounded-xl border border-line bg-surface/50 hover:bg-surface hover:border-brand/40 text-ink transition-all"
               >
                 <Phone className="w-3.5 h-3.5 text-brand" />
-                <span>Contact Desk</span>
+                <span>Contact Us</span>
               </Link>
             </div>
           </div>

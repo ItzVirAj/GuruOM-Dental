@@ -17,6 +17,7 @@ import {
   date,
 } from "drizzle-orm/pg-core";
 import { sql, relations } from "drizzle-orm";
+import type { ContactDirectory } from "@/data/contact-directory";
 import type { ContentBlock } from "@/src/lib/blog-content";
 
 export const postStatusEnum = pgEnum("post_status", [
@@ -643,3 +644,15 @@ export const homeImageSlots = pgTable("home_image_slots", {
   slot: text("slot").primaryKey(),
   mediaId: uuid("media_id").notNull().references(() => media.id),
 });
+
+export const contactDirectory = pgTable("contact_directory", {
+  id: integer("id").primaryKey(),
+  revision: integer("revision").notNull(),
+  content: jsonb("content").$type<ContactDirectory>().notNull(),
+});
+
+export const contactMetrics = pgTable("contact_metrics", {
+  day: date("day").notNull(),
+  event: text("event").notNull(),
+  total: integer("total").notNull().default(1),
+}, (table) => [primaryKey({ columns: [table.day, table.event] })]);

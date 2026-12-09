@@ -91,7 +91,7 @@ export function AboutTeam() {
               showIcon
               className="px-8"
             >
-              Consult Our Team
+              Contact Us
             </Button>
           </MagneticWrap>
         </div>

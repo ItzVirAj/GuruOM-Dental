@@ -99,8 +99,7 @@ export const privacyPolicyData: LegalDocument = {
         {
           type: "list",
           items: [
-            "Appointment Booking Form (/appointment): We collect your chosen treatment category, preferred doctor, visit type, desired consultation date and time slot, full name, 10-digit mobile phone number, optional email address, and optional non-medical scheduling notes.",
-            "Contact Form (/contact): We collect your full name, email address, optional phone number, reason for inquiry, and your message.",
+            "Contact Us lists branch phone numbers. Visitors can call a branch directly to make an enquiry or arrange an appointment.",
             "Newsletter Subscription Form (Footer & /blog): We collect your email address when you voluntarily sign up for dental wellness articles.",
             "Technical Rate-Limiting Data: When you submit an online form, our server temporarily processes your IP address in memory to protect the clinic from automated spam and Denial of Service (DoS) attacks. This technical identifier is not stored in a persistent database.",
           ],
@@ -126,7 +125,7 @@ export const privacyPolicyData: LegalDocument = {
           items: [
             "Coordinating, scheduling, and confirming your requested dental consultation.",
             "Contacting you via telephone or SMS/WhatsApp to verify appointment availability or handle schedule changes.",
-            "Responding to your queries, feedback, or treatment inquiries submitted through our contact form.",
+            "Responding to enquiries you make directly to a branch.",
             "Sending clinic newsletters, educational oral health advice, and preventive tips, but only if you have explicitly subscribed.",
             "Preventing fraudulent submissions, spam, and technical abuse of our digital booking systems.",
           ],
@@ -139,7 +138,7 @@ export const privacyPolicyData: LegalDocument = {
       blocks: [
         {
           type: "paragraph",
-          text: "We collect and process your personal information based on your voluntary consent, provided when you check the mandatory consent checkbox prior to submitting an appointment or contact inquiry.",
+          text: "We collect and process your personal information based on your voluntary consent, when you choose to share details with a branch by telephone.",
         },
         {
           type: "note",
@@ -200,8 +199,7 @@ export const privacyPolicyData: LegalDocument = {
           type: "list",
           items: [
             "Cookies: GuruOm Dental does not use first-party or third-party cookies. We do not place tracking cookies, advertising identifiers, or cross-site tracking tags on your device.",
-            "Web Analytics: We do not run third-party telemetry scripts (such as Google Analytics or Meta Pixel) that profile user behavior across the web.",
-            "Session Storage: In our multi-step appointment wizard (/appointment), we use your browser's temporary sessionStorage (key: 'guruom_booking_draft_v1') solely to preserve your non-personal treatment selections (treatment type, doctor preference, date, and time slot) as you advance through steps. Your full name, phone number, email address, and notes are NEVER stored in sessionStorage. This temporary data is automatically purged as soon as you submit the request or close the browser tab.",
+            "We count Contact Us page views and branch phone-link taps. The counters store daily totals by branch and do not identify visitors or record calls.",
             "Local Storage: We do not store any information in window.localStorage.",
           ],
         },
@@ -355,7 +353,7 @@ export const termsOfServiceData: LegalDocument = {
   lastUpdated: "2026-10-23",
   version: "1.0",
   intro:
-    "Welcome to GuruOm Dental. These Terms and Conditions govern your access to and use of our website, digital appointment scheduling requests, and informational resources. By browsing or submitting information through this site, you agree to these terms.",
+    "Welcome to GuruOm Dental. These Terms and Conditions govern your access to and use of our website, the branch contact directory, and informational resources. By browsing or submitting information through this site, you agree to these terms.",
   sections: [
     {
       id: "acceptance-of-terms",
@@ -397,7 +395,7 @@ export const termsOfServiceData: LegalDocument = {
       blocks: [
         {
           type: "paragraph",
-          text: "Our online booking feature (/appointment) serves as an appointment request mechanism, not an immediate guaranteed reservation. When you submit a request:",
+          text: "To arrange an appointment, call a branch using the numbers on the Contact Us page. Branch staff will confirm availability by phone.",
         },
         {
           type: "list",
@@ -435,8 +433,8 @@ export const termsOfServiceData: LegalDocument = {
         {
           type: "note",
           tone: "alert",
-          title: "Do Not Use Online Forms for Immediate Emergencies",
-          text: `Website contact and appointment forms are not monitored 24 hours a day. If you are experiencing acute facial trauma, uncontrolled bleeding, severe swelling affecting breathing or swallowing, or unmanageable dental pain, call our emergency line immediately at ${siteConfig.emergencyPhone} or report to the nearest hospital casualty department.`,
+          title: "Emergency assistance",
+          text: "For a medical emergency, contact local emergency services or the nearest hospital emergency department.",
         },
       ],
     },
@@ -452,7 +450,7 @@ export const termsOfServiceData: LegalDocument = {
           type: "list",
           items: [
             "Use automated spiders, scrapers, or bots to harvest content, doctor profiles, or pricing without written permission.",
-            "Submit misleading, fraudulent, or impersonated identity details through our appointment or contact forms.",
+            "Submit misleading, fraudulent, or impersonated identity details through an enquiry to a branch.",
             "Transmit spam, computer viruses, Trojan horses, or harmful code designed to disrupt clinic IT operations.",
             "Attempt to gain unauthorized access to our web hosting servers, administrative endpoints, or network infrastructure.",
           ],

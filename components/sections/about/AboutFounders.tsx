@@ -1,11 +1,10 @@
 "use client";
 
-import React, { useRef } from "react";
+import React from "react";
 import Image from "next/image";
+import { motion } from "framer-motion";
 import { Container } from "@/components/ui/Container";
-import { Eyebrow } from "@/components/ui/Eyebrow";
-import { Sparkles } from "lucide-react";
-import { gsap, useGSAP } from "@/lib/gsap";
+import { ARCH_VIEWPORT, archTransition } from "@/lib/motion";
 
 const founders = [
   {
@@ -43,105 +42,111 @@ const founders = [
 ];
 
 export const AboutFounders: React.FC = () => {
-  const sectionRef = useRef<HTMLElement>(null);
-
-  useGSAP(
-    () => {
-      const prefersReducedMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-      ).matches;
-      if (prefersReducedMotion || !sectionRef.current) return;
-
-      gsap.fromTo(
-        ".founder-card-anim",
-        { opacity: 0, y: 35 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.8,
-          stagger: 0.18,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top 80%",
-            toggleActions: "play none none none",
-            once: true,
-          },
-        }
-      );
-    },
-    { scope: sectionRef }
-  );
-
   return (
     <section
-      ref={sectionRef}
-      className="relative bg-surface py-20 sm:py-28 lg:py-32 border-b border-line/60"
+      id="about-team-heading"
+      aria-labelledby="founders-section-title"
+      className="relative bg-white py-20 sm:py-28 lg:py-32 border-b border-line"
     >
       <Container>
-        {/* Section Header */}
-        <div className="max-w-3xl mx-auto text-center mb-16 sm:mb-20">
-          <div className="inline-flex justify-center mb-4">
-            <Eyebrow variant="dot" color="accent">
+        {/* Asymmetric Header Spread */}
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={ARCH_VIEWPORT}
+          transition={archTransition(0, 0.72)}
+          className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end pb-10 sm:pb-14 border-b border-line"
+        >
+          <div className="lg:col-span-7">
+            <p className="font-aileron text-sm sm:text-base font-semibold text-accent-deep mb-2">
               Clinical Leadership
-            </Eyebrow>
-          </div>
-          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-ink mb-6">
-            The Visionaries Behind GuruOm
-          </h2>
-          <p className="font-body text-base sm:text-lg text-ink-muted leading-relaxed">
-            United by a singular purpose: pairing world-class digital dental
-            precision with unhurried, patient-first empathy.
-          </p>
-        </div>
-
-        {/* 2-Column Apple Executive Cards Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10">
-          {founders.map((founder, idx) => (
-            <div
-              key={idx}
-              className="founder-card-anim group rounded-3xl bg-white border border-line/70 p-6 sm:p-8 lg:p-10 shadow-card hover:shadow-float hover:-translate-y-1 transition-all duration-300 flex flex-col justify-center"
+            </p>
+            <h2
+              id="founders-section-title"
+              className="font-display text-3xl sm:text-4xl lg:text-5xl tracking-[-0.035em] text-ink leading-[1.08]"
             >
-              {/* Doctor Portrait + Header Info */}
-              <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6 sm:gap-8">
-                {/* Portrait Container */}
-                <div className="relative w-44 h-56 sm:w-48 sm:h-64 shrink-0 rounded-2xl overflow-hidden shadow-card border border-line/80 bg-surface-alt">
-                  <Image
-                    src={founder.imageSrc}
-                    alt={`${founder.name}, ${founder.degree}`}
-                    fill
-                    sizes="(max-width: 640px) 176px, 192px"
-                    className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
-                    priority={idx === 0}
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-60" />
-                  <span className="absolute bottom-2.5 left-2.5 right-2.5 text-center text-[10px] font-medium tracking-wider uppercase text-white/90 bg-brand-dark/70 backdrop-blur-md py-1 px-2 rounded-full border border-white/10">
-                    {founder.experience}
-                  </span>
-                </div>
+              The Visionaries Behind GuruOm
+            </h2>
+          </div>
+          <div className="lg:col-span-5">
+            <p className="font-body text-body text-ink-muted leading-relaxed">
+              United by a singular purpose: pairing world-class digital dental
+              precision with unhurried, patient-first empathy.
+            </p>
+          </div>
+        </motion.div>
 
-                {/* Name, Degrees, and Role */}
-                <div className="flex-1 text-center sm:text-left">
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent-soft text-accent-deep text-xs font-semibold mb-3">
-                    <Sparkles className="w-3.5 h-3.5" />
-                    {founder.degree}
+        {/* Biographical Editorial Spreads */}
+        <div className="divide-y divide-line">
+          {founders.map((founder, idx) => (
+            <motion.article
+              key={founder.name}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={ARCH_VIEWPORT}
+              transition={archTransition(0.06, 0.72)}
+              className="py-12 sm:py-16 first:pt-12 last:pb-2 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start"
+            >
+              {/* Arched Unobstructed Portrait Frame (matching HomeDoctors signature) */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.97 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={ARCH_VIEWPORT}
+                transition={archTransition(0.1, 0.78)}
+                className="lg:col-span-4 relative w-full max-w-sm lg:max-w-none aspect-[3/4] overflow-hidden bg-surface-alt border-b-4 border-accent"
+                style={{ borderRadius: "0 24% 0 0" }}
+              >
+                <Image
+                  src={founder.imageSrc}
+                  alt={`${founder.name}, ${founder.degree}`}
+                  fill
+                  sizes="(max-width: 1024px) 90vw, 32vw"
+                  className="object-cover object-top"
+                  priority={idx === 0}
+                />
+              </motion.div>
+
+              {/* Editorial Biography, Verbatim Quote & Specialties */}
+              <div className="lg:col-span-8 flex flex-col justify-between">
+                <div>
+                  <div className="flex flex-wrap items-baseline justify-between gap-2 pb-4 border-b border-line">
+                    <span className="font-aileron text-sm font-semibold text-accent-deep">
+                      {founder.degree}
+                    </span>
+                    <span className="font-body text-xs sm:text-sm font-semibold text-ink">
+                      {founder.experience}
+                    </span>
                   </div>
 
-                  <h3 className="font-display text-2xl sm:text-3xl font-bold text-ink mb-1 tracking-tight">
+                  <h3 className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] tracking-[-0.03em] text-ink mt-5">
                     {founder.name}
                   </h3>
-
-                  <p className="font-display font-semibold text-brand text-sm sm:text-base mb-4">
+                  <p className="font-aileron text-base sm:text-lg font-semibold text-brand mt-1">
                     {founder.role}
                   </p>
 
-                  {/* Bio */}
-                  <p className="font-body text-sm sm:text-base text-ink-muted leading-relaxed">
+                  <p className="font-body text-body text-ink-muted mt-5 max-w-2xl leading-relaxed">
                     {founder.bio}
                   </p>
+
+                  <blockquote className="mt-6 pl-4 border-l-2 border-accent font-body text-sm sm:text-base italic text-ink/90 leading-relaxed max-w-2xl">
+                    &ldquo;{founder.quote}&rdquo;
+                  </blockquote>
+                </div>
+
+                {/* Clinical Focus Matrix */}
+                <div className="mt-8 pt-6 border-t border-line">
+                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2 text-sm font-body text-ink">
+                    {founder.specialties.map((item) => (
+                      <li key={item} className="flex items-center gap-2.5">
+                        <span className="w-1.5 h-1.5 rounded-full bg-accent shrink-0" aria-hidden="true" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </div>
-            </div>
+            </motion.article>
           ))}
         </div>
       </Container>

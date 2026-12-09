@@ -6,7 +6,7 @@ import {
   buildRssFeed,
 } from "@/src/lib/rss";
 import { buildFaqJsonLd } from "@/src/lib/faq-schema";
-import { contactReasons } from "@/data/site";
+import { contactReasons, siteConfig } from "@/data/site";
 import { servicesData } from "@/data/services";
 import { doctorsData } from "@/data/doctors";
 import type { PublicBlogPost } from "@/src/server/blog/types";
@@ -57,14 +57,14 @@ describe("Public Site: RSS Feed Utilities", () => {
       },
     ];
 
-    const xml = buildRssFeed(mockPosts);
+    const xml = buildRssFeed(mockPosts, { ...siteConfig, url: "https://example.org" });
 
     expect(xml).toContain('<?xml version="1.0" encoding="UTF-8"?>');
     expect(xml).toContain('<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">');
-    expect(xml).toContain('<atom:link href="https://guruomdental.com/feed.xml" rel="self" type="application/rss+xml"/>');
+    expect(xml).toContain('<atom:link href="https://example.org/feed.xml" rel="self" type="application/rss+xml"/>');
     expect(xml).toContain("<title>Painless Cleaning &amp; Scaling</title>");
-    expect(xml).toContain("<link>https://guruomdental.com/blog/post-1</link>");
-    expect(xml).toContain("<guid isPermaLink=\"true\">https://guruomdental.com/blog/post-1</guid>");
+    expect(xml).toContain("<link>https://example.org/blog/post-1</link>");
+    expect(xml).toContain("<guid isPermaLink=\"true\">https://example.org/blog/post-1</guid>");
     expect(xml).toContain("<author>Dr. Ananya Mehta</author>");
     expect(xml).toContain("<category>Dental Hygiene</category>");
   });

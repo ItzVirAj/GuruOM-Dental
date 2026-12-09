@@ -18,7 +18,7 @@ interface BlogPageProps {
 }
 
 export const metadata: Metadata = {
-  title: "Clinical Dental Journal & Oral Health Guides | GuruOm Dental",
+  title: "Clinical Dental Journal & Oral Health Guides",
   description:
     "Evidence-based dental health guides, preventive tips, and restorative treatment insights from specialist clinicians at GuruOm Dental in Ahilyanagar.",
   openGraph: {

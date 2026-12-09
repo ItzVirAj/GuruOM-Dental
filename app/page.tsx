@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import {
   Hero,
@@ -40,6 +41,10 @@ async function HomepageGallery() {
     </>
   );
 }
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/", types: { "application/rss+xml": "/feed.xml" } },
+};
 
 export const instant = false;
 

@@ -48,6 +48,10 @@
   --shadow-soft: 0 2px 10px -2px rgba(30, 27, 28, 0.05), 0 1px 3px -1px rgba(30, 27, 28, 0.03);
   --shadow-card: 0 12px 32px -4px rgba(30, 27, 28, 0.08), 0 4px 12px -2px rgba(30, 27, 28, 0.04);
   --shadow-float: 0 24px 48px -8px rgba(30, 27, 28, 0.12), 0 8px 24px -4px rgba(30, 27, 28, 0.06);
+
+  /* Motion easings */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 /* ==========================================================================
@@ -411,6 +415,33 @@ html.lenis-scrolling #our-labs {
   font: 400 clamp(3.5rem, 5.7vw, 7.4rem)/.99 var(--font-just-serif), Georgia, serif;
   letter-spacing: -.052em;
   text-wrap: balance;
+}
+.clinic-hero-smile-group {
+  display: inline-flex;
+  align-items: baseline;
+  white-space: nowrap;
+  padding-bottom: 0.34em;
+}
+.clinic-hero-smile-word {
+  position: relative;
+  display: inline-block;
+  width: 2.75em;
+  height: 0.86em;
+  margin-left: 0.02em;
+}
+.clinic-hero-smile-word svg {
+  position: absolute;
+  left: 0;
+  top: -0.14em;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  pointer-events: none;
+}
+.clinic-hero-smile-arc {
+  color: var(--accent);
+  transform-box: fill-box;
+  transform-origin: center;
 }
 .clinic-hero-intro {
   max-width: 38ch;

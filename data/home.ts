@@ -66,7 +66,7 @@ export const heroContent: HeroContent = {
   subheading:
     "Founded in 2019 in Ahilyanagar (Ahmednagar), Guru-Om Dental began with a vision to transform dental care. Our founder, Dr. Guruprasad Handal, a passionate Prosthodontist, envisioned the future of digital dentistry. Embracing innovation, we transitioned from conventional practices to digital dentistry, pioneering a new era of precision and excellence.",
   primaryCta: {
-    label: "Contact Clinic",
+    label: "Contact Us",
     href: "/contact",
   },
   secondaryCta: {
@@ -128,12 +128,12 @@ export const aboutIntroContent: AboutIntroContent = {
       {
         label: "Clinic Desk",
         value: siteConfig.phone,
-        href: `tel:${siteConfig.phone.replace(/[^+\d]/g, "")}`,
+        href: "/contact",
       },
       {
         label: "Emergency & WhatsApp",
         value: siteConfig.emergencyPhone,
-        href: `tel:${siteConfig.emergencyPhone.replace(/[^+\d]/g, "")}`,
+        href: "/contact",
       },
     ],
   },
@@ -311,7 +311,7 @@ export const checkupContent: CheckupContent = {
   intro:
     "Every comprehensive examination at GuruOm Dental combines advanced optical diagnostics, low-radiation imaging, and holistic soft tissue reviews to detect issues long before they cause discomfort.",
   cta: {
-    label: "Contact For Checkup",
+    label: "Contact Us",
     href: "/contact",
   },
   cards: [

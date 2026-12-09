@@ -2,11 +2,13 @@
 
 import React from "react";
 import Link from "next/link";
+import { motion } from "framer-motion";
 import { ArrowRight, HelpCircle } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Accordion, AccordionItemData } from "@/components/ui/Accordion";
 import { homeFaqs } from "@/data/home";
 import { buildFaqJsonLd } from "@/src/lib/faq-schema";
+import { ARCH_VIEWPORT, archTransition } from "@/lib/motion";
 
 export const HomeFaq: React.FC = () => {
   const faqJsonLd = buildFaqJsonLd(homeFaqs);
@@ -35,7 +37,13 @@ export const HomeFaq: React.FC = () => {
       <Container>
         <div className="max-w-3xl mx-auto">
           {/* Header */}
-          <div className="text-center mb-12">
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={ARCH_VIEWPORT}
+            transition={archTransition(0, 0.72)}
+            className="text-center mb-12"
+          >
             <span className="text-xs font-semibold uppercase tracking-wider text-brand">
               Help & Answers
             </span>
@@ -48,19 +56,31 @@ export const HomeFaq: React.FC = () => {
             <p className="mt-2 text-body font-body text-ink-muted max-w-lg mx-auto">
               Everything you need to know about your visits, emergency support, insurance, and clinical hygiene.
             </p>
-          </div>
+          </motion.div>
 
           {/* Accordion */}
-          <div className="bg-white rounded-3xl p-6 sm:p-8 md:p-10 border border-line shadow-soft">
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={ARCH_VIEWPORT}
+            transition={archTransition(0.1, 0.72)}
+            className="bg-white rounded-3xl p-6 sm:p-8 md:p-10 border border-line shadow-soft"
+          >
             <Accordion
               items={accordionItems}
               headingLevel="h3"
               titleClassName="font-body text-base sm:text-lg font-semibold leading-snug"
             />
-          </div>
+          </motion.div>
 
           {/* Footer Assistance */}
-          <div className="mt-8 text-center flex flex-col sm:flex-row items-center justify-center gap-2 text-xs sm:text-sm text-ink-muted">
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={ARCH_VIEWPORT}
+            transition={archTransition(0.18, 0.6)}
+            className="mt-8 text-center flex flex-col sm:flex-row items-center justify-center gap-2 text-xs sm:text-sm text-ink-muted"
+          >
             <span className="flex items-center gap-1.5">
               <HelpCircle className="w-4 h-4 text-brand" />
               Have more questions about our treatments or financing?
@@ -69,10 +89,10 @@ export const HomeFaq: React.FC = () => {
               href="/contact"
               className="inline-flex items-center gap-1 font-semibold text-brand hover:underline underline-offset-4"
             >
-              <span>Contact our front desk</span>
+              <span>Contact Us</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
-          </div>
+          </motion.div>
         </div>
       </Container>
     </section>

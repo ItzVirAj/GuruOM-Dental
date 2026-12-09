@@ -4,7 +4,7 @@ import { termsOfServiceData } from "@/data/legal";
 import { LegalLayout } from "@/components/sections/legal";
 
 export const metadata: Metadata = {
-  title: "Terms & Conditions | GuruOm Dental",
+  title: "Terms & Conditions",
   description:
     "Patient guidelines, appointment scheduling policies, fee estimates, and website terms of use for GuruOm Dental.",
   alternates: {

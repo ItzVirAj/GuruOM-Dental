@@ -6,6 +6,7 @@ import {
   LayoutDashboard,
   FileText,
   FolderTree,
+  Contact,
   History,
   Shield,
   Image as ImageIcon,
@@ -19,6 +20,7 @@ const ICON_MAP: Record<string, LucideIcon> = {
   media: ImageIcon,
   videos: Video,
   categories: FolderTree,
+  contacts: Contact,
   activity: History,
   security: Shield,
 };
@@ -26,7 +28,7 @@ const ICON_MAP: Record<string, LucideIcon> = {
 export interface NavItemDef {
   label: string;
   href: string;
-  iconKey: "dashboard" | "posts" | "media" | "videos" | "categories" | "activity" | "security";
+  iconKey: "dashboard" | "posts" | "media" | "videos" | "categories" | "contacts" | "activity" | "security";
 }
 
 interface OwnerNavLinksProps {

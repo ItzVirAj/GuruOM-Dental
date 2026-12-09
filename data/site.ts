@@ -46,7 +46,7 @@ export interface ContactReasonOption {
  */
 export const siteConfig = {
   name: "GuruOm Dental",
-  url: "https://guruomdental.com",
+  url: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://guruomdental.vercel.app").origin,
   tagline: clinicInfo.tagline || "Advanced Dental Care & Precision Smile Aesthetics",
   phone: clinicInfo.phone || "+91 98765 43210",
   phonePlaceholder: "+91 00000 00000",
@@ -115,7 +115,7 @@ export const navLinks: NavLink[] = [
   { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
   { label: "Blog", href: "/blog" },
-  { label: "Contact", href: "/contact" },
+  { label: "Contact Us", href: "/contact" },
 ];
 
 export const megaMenuGroups: MegaMenuGroup[] = [
@@ -125,8 +125,8 @@ export const megaMenuGroups: MegaMenuGroup[] = [
       { label: "Home", href: "/", description: "Sanctuary overview & intro" },
       { label: "About Us", href: "/about", description: "Our values, team & clinical standards" },
       { label: "Services", href: "/services", description: "Full spectrum oral wellness" },
-      { label: "Service Details", href: "/services#details", description: "In-depth treatment procedures" },
-      { label: "Contact", href: "/contact", description: "Front desk & clinic directions" },
+      { label: "Service Details", href: "/services#services-catalog-heading", description: "In-depth treatment procedures" },
+      { label: "Contact Us", href: "/contact", description: "Front desk & clinic directions" },
     ],
   },
   {
@@ -142,7 +142,6 @@ export const megaMenuGroups: MegaMenuGroup[] = [
     items: [
       { label: "Privacy Policy", href: "/privacy", description: "Medical records confidentiality" },
       { label: "Terms & Conditions", href: "/terms", description: "Appointment & treatment terms" },
-      { label: "404 Page", href: "/not-found-preview", description: "Custom not found redirect" },
     ],
   },
 ];
@@ -154,7 +153,7 @@ export const footerLinkColumns: FooterLinkCol[] = [
       { label: "Home", href: "/" },
       { label: "About Us", href: "/about" },
       { label: "Our Treatments", href: "/services" },
-      { label: "Contact Desk", href: "/contact" },
+      { label: "Contact Us", href: "/contact" },
     ],
   },
   {
@@ -175,7 +174,7 @@ export const footerLinkColumns: FooterLinkCol[] = [
       { label: "Educational Videos", href: "/videos" },
       { label: "Careers", href: "/careers" },
       { label: "Clinic Location", href: "/contact" },
-      { label: "Emergency Support", href: "/contact#emergency" },
+      { label: "Emergency Support", href: "/contact" },
     ],
   },
 ];

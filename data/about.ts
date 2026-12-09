@@ -370,12 +370,12 @@ export const aboutPageContent: AboutPageData = {
     description:
       "Whether you need advanced full-mouth restoration, dental implants, or routine gentle care, our team in Ahilyanagar is here to welcome you.",
     primaryButton: {
-      label: "Contact Our Clinic",
+      label: "Contact Us",
       href: "/contact",
     },
     secondaryButton: {
-      label: "Call Clinic",
-      href: "tel:+919876543210",
+      label: "Contact Us",
+      href: "/contact",
     },
   },
 };

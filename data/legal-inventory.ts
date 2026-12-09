@@ -108,10 +108,10 @@ export const legalDataInventory: LegalInventory = {
     },
   },
   analyticsAndTracking: {
-    installed: false,
-    services: [],
+    installed: true,
+    services: ["First-party contact directory counters"],
     description:
-      "No analytics SDKs (such as Google Analytics, Mixpanel, Meta Pixel) or tag managers are installed. Web vitals or performance metrics are not transmitted to external telemetry servers.",
+      "The website counts directory views and branch phone-link taps by day. The counters store only the date, event or branch, and total.",
   },
   securityAndAuditLogs: {
     securityEvents: {
@@ -175,22 +175,6 @@ export const legalDataInventory: LegalInventory = {
     },
   ],
   forms: [
-    {
-      id: "contact-inquiry",
-      name: "General Contact & Feedback Form",
-      route: "/contact",
-      collectedFields: [
-        { field: "fullName", type: "string", required: true, purpose: "Sender name", clientStorage: "none" },
-        { field: "email", type: "string", required: true, purpose: "Reply destination", clientStorage: "none" },
-        { field: "phone", type: "string (optional)", required: false, purpose: "Optional phone callback", clientStorage: "none" },
-        { field: "reason", type: "enum", required: true, purpose: "Categorization of inquiry", clientStorage: "none" },
-        { field: "message", type: "string (max 1000 chars)", required: true, purpose: "Inquiry details", clientStorage: "none" },
-        { field: "consent", type: "boolean (true)", required: true, purpose: "Consent for clinic staff to respond", clientStorage: "none" },
-        { field: "website", type: "string", required: false, purpose: "Honeypot anti-spam bot trap (discarded)", clientStorage: "none" },
-      ],
-      submissionDestination: "Next.js Server Action (submitContact in app/contact/actions.ts)",
-      isImplemented: true,
-    },
     {
       id: "newsletter-subscription",
       name: "Dental Health Newsletter Subscription",

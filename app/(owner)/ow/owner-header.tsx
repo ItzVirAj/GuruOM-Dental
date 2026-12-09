@@ -15,6 +15,7 @@ export function OwnerHeader({ ownerEmail }: OwnerHeaderProps) {
     { label: "Dashboard", href: homeHref, iconKey: "dashboard" },
     { label: "Posts", href: ownerHref("/posts"), iconKey: "posts" },
     { label: "Media", href: ownerHref("/media"), iconKey: "media" },
+    { label: "Contacts", href: ownerHref("/contacts"), iconKey: "contacts" },
     { label: "Gallery", href: ownerHref("/gallery"), iconKey: "media" },
     { label: "Videos", href: ownerHref("/videos"), iconKey: "videos" },
     { label: "Categories", href: ownerHref("/categories"), iconKey: "categories" },

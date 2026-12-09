@@ -36,14 +36,14 @@ export async function generateMetadata({
 
   if (!video) {
     return {
-      title: "Video Not Found | GuruOm Dental",
+      title: "Video Not Found",
     };
   }
 
   const ogImageUrl = video.thumbnail?.url || `${siteConfig.url}/images/og-default.jpg`;
 
   return {
-    title: `${video.title} | GuruOm Dental Video Library`,
+    title: video.title,
     description: video.description,
     openGraph: {
       title: video.title,

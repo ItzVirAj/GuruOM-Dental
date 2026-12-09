@@ -10,14 +10,15 @@ import {
 } from "@/components/sections/about";
 
 export const metadata: Metadata = {
-  title: "About Us | GuruOm Dental & Digital Dental Lab",
+  title: { absolute: "About Us | GuruOm Dental & Digital Dental Lab" },
+  alternates: { canonical: "/about" },
   description:
     "Founded in 2019 in Ahilyanagar by Dr. Guruprasad Handal and Dr. Akshata Handal. Pioneering digital dentistry across Maharashtra with intraoral 3D scanners, robotic CAD/CAM milling, and DMLS 3D metal printing.",
   openGraph: {
     title: "About GuruOm Dental — Pioneering Digital Dentistry",
     description:
       "Rooted in biological preservation and driven by digital precision. Discover our journey from Ahilyanagar's earliest intraoral scanner to Central Maharashtra's largest emerging digital lab.",
-    url: "https://guruomdental.com/about",
+    url: "/about",
     siteName: "GuruOm Dental",
     images: [
       {

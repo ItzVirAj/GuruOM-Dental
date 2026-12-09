@@ -21,6 +21,8 @@ const TABLES_TO_BACKUP = [
   "security_events",
   "audit_log",
   "rate_limits",
+  "contact_directory",
+  "contact_metrics",
 ];
 
 async function main() {

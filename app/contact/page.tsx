@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import { PageHeader } from "@/components/ui";
 import { LabsContactView } from "@/components/sections/contact";
 import { siteConfig } from "@/data/site";
-import { labs } from "@/data/labs";
+import { loadContactDirectory } from "@/src/server/contact-directory";
+import { ContactMetrics } from "@/components/sections/contact/ContactMetrics";
 
 export const metadata: Metadata = {
-  title: "Contact Labs & Service Areas | GuruOm Dental",
+  title: "Contact Labs & Service Areas",
   description:
     "Direct mobile numbers and email contacts for GuruOm Dental's in-house precision laboratories and regional service areas across Maharashtra.",
   openGraph: {
@@ -21,22 +22,22 @@ export const metadata: Metadata = {
   },
 };
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const { content } = await loadContactDirectory();
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "MedicalOrganization",
     name: siteConfig.name,
     url: `${siteConfig.url}/contact`,
-    telephone: siteConfig.phone,
-    email: siteConfig.email,
-    department: labs.map((l) => ({
+    department: content.cards.map((l) => ({
       "@type": "MedicalBusiness",
       name: `${siteConfig.name} - ${l.name} (${l.type === "lab" ? "Digital Lab" : "Service Area"})`,
-      telephone: l.phone || siteConfig.phone,
-      email: l.email || siteConfig.email,
+      telephone: l.phone,
+      email: l.email,
       address: {
         "@type": "PostalAddress",
         addressLocality: l.name,
+        streetAddress: l.address || undefined,
         addressRegion: "Maharashtra",
         addressCountry: "IN",
       },
@@ -48,22 +49,22 @@ export default function ContactPage() {
       {/* 1. Structured Data Script */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
 
       {/* 2. Apple-Style Page Header */}
       <PageHeader
-        eyebrow="Network Directory"
-        title="Labs & Service Areas"
-        description="Direct contact details for our in-house digital precision laboratories and regional clinical service hubs across Maharashtra."
+        eyebrow={content.page.eyebrow}
+        title={content.page.title}
+        description={content.page.description}
         breadcrumbs={[
           { label: "Home", href: "/" },
-          { label: "Contact" },
+          { label: "Contact Us" },
         ]}
       />
 
       {/* 3. Labs and Service Areas Directory */}
-      <LabsContactView />
+      <ContactMetrics><LabsContactView directory={content} /></ContactMetrics>
     </main>
   );
 }

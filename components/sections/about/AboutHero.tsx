@@ -1,72 +1,90 @@
 "use client";
 
-import React, { useRef } from "react";
+import React from "react";
+import { motion } from "framer-motion";
 import { Container } from "@/components/ui/Container";
-import { gsap, useGSAP } from "@/lib/gsap";
+import { archTransition } from "@/lib/motion";
 
 export const AboutHero: React.FC = () => {
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  useGSAP(
-    () => {
-      const prefersReducedMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-      ).matches;
-      if (prefersReducedMotion || !containerRef.current) return;
-
-      gsap.fromTo(
-        ".apple-hero-anim",
-        { opacity: 0, y: 30 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.9,
-          stagger: 0.12,
-          ease: "power3.out",
-        }
-      );
-    },
-    { scope: containerRef }
-  );
-
   return (
-    <section
-      ref={containerRef}
-      className="relative overflow-hidden bg-surface pt-28 pb-20 sm:pt-36 sm:pb-28 border-b border-line/60"
-    >
-      {/* Apple-style subtle ambient warmth radial backdrop */}
-      <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_50%_at_50%_0%,rgba(247,146,47,0.08),transparent_70%)]"
-        aria-hidden="true"
-      />
+    <section className="relative overflow-hidden bg-brand-dark text-white pt-28 pb-16 sm:pt-36 sm:pb-24 border-b border-white/15">
+      <Container>
+        <div className="max-w-[110rem]">
+          {/* Architectural Eyebrow Line */}
+          <motion.p
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={archTransition(0, 0.7)}
+            className="font-aileron text-sm sm:text-base font-semibold text-accent mb-5"
+          >
+            About GuruOm Dental &middot; Founded 2019
+          </motion.p>
 
-      <Container className="relative z-10 text-center">
-        {/* Eyebrow Pill */}
-        <div className="apple-hero-anim inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/80 backdrop-blur-md border border-line shadow-xs mb-8">
-          <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75" />
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-accent" />
-          </span>
-          <span className="font-display font-semibold text-xs tracking-wider uppercase text-ink">
-            About GuruOm Dental • Founded 2019
-          </span>
+          {/* Editorial Asymmetric Split */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-end">
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={archTransition(0.1, 0.9)}
+              className="lg:col-span-8"
+            >
+              <h1
+                className="font-display text-white tracking-[-0.04em] leading-[1.01]"
+                style={{ fontSize: "clamp(2.65rem, 5.4vw, 6rem)" }}
+              >
+                Where Clinical Artistry Meets Digital Precision.
+              </h1>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={archTransition(0.24, 0.85)}
+              className="lg:col-span-4 lg:pb-2"
+            >
+              <p className="font-body text-body text-white/75 leading-relaxed">
+                From acquiring Central Maharashtra&apos;s earliest intraoral scanners in 2019
+                to establishing the largest emerging digital dental lab in the region —
+                we unite biological preservation, computer-guided prosthetics, and
+                compassionate, anxiety-free patient care.
+              </p>
+            </motion.div>
+          </div>
+
+          {/* Crisp Hairline Rule & Anchored Studio Ledger */}
+          <motion.div
+            aria-hidden="true"
+            initial={{ scaleX: 0 }}
+            animate={{ scaleX: 1 }}
+            transition={archTransition(0.32, 0.9)}
+            style={{ transformOrigin: "left" }}
+            className="h-px bg-white/15 mt-12 sm:mt-16"
+          />
+
+          <motion.dl
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={archTransition(0.42, 0.7)}
+            className="grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-8 pt-6 sm:pt-8 font-body"
+          >
+            <div>
+              <dt className="text-xs text-white/60">Founded</dt>
+              <dd className="font-display text-2xl sm:text-3xl text-white mt-1">2019</dd>
+            </div>
+            <div>
+              <dt className="text-xs text-white/60">Flagship Hub</dt>
+              <dd className="font-display text-2xl sm:text-3xl text-white mt-1">Ahilyanagar</dd>
+            </div>
+            <div>
+              <dt className="text-xs text-white/60">Digital Centres</dt>
+              <dd className="font-display text-2xl sm:text-3xl text-white mt-1">3 Labs</dd>
+            </div>
+            <div>
+              <dt className="text-xs text-white/60">Statewide Network</dt>
+              <dd className="font-display text-2xl sm:text-3xl text-accent mt-1">30+ Cities</dd>
+            </div>
+          </motion.dl>
         </div>
-
-        {/* Apple Display Headline */}
-        <h1 className="apple-hero-anim font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-ink text-balance max-w-4xl mx-auto leading-[1.08] mb-8">
-          Where Clinical Artistry Meets{" "}
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand via-brand-dark to-accent">
-            Digital Precision.
-          </span>
-        </h1>
-
-        {/* Narrative Subtitle */}
-        <p className="apple-hero-anim font-body text-lg sm:text-xl text-ink-muted max-w-3xl mx-auto leading-relaxed">
-          From acquiring Central Maharashtra&apos;s earliest intraoral scanners in 2019
-          to establishing the largest emerging digital dental lab in the region —
-          we unite biological preservation, computer-guided prosthetics, and
-          compassionate, anxiety-free patient care.
-        </p>
       </Container>
     </section>
   );

@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, HelpCircle } from "lucide-react";
-import { PageHeader } from "@/components/ui/PageHeader";
+import { ArrowUpRight, HelpCircle } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Accordion, type AccordionItemData } from "@/components/ui/Accordion";
-import { Button } from "@/components/ui/Button";
-import { Eyebrow } from "@/components/ui/Eyebrow";
 import { servicesData, STANDARD_CLINICAL_DISCLAIMER } from "@/data/services";
+import { ServicesHero } from "@/components/sections/services/ServicesHero";
 import { ServicesCatalogGrid } from "@/components/sections/services/ServicesCatalogGrid";
 import { ServicesVisitSteps } from "@/components/sections/services/ServicesVisitSteps";
 import { siteConfig } from "@/data/site";
@@ -33,7 +31,7 @@ const generalFaqs: AccordionItemData[] = [
     id: "services-faq-consultation",
     title: "How do I know which dental treatment is right for me?",
     content: (
-      <p className="text-xs sm:text-sm text-ink-muted leading-relaxed font-body">
+      <p className="text-body font-body text-ink-muted pt-1">
         During your initial consultation, your dentist performs high-magnification intraoral
         examinations and digital imaging. We explain clinical findings, outline treatment
         alternatives, and provide transparent estimates so you can make an informed choice with no pressure.
@@ -44,7 +42,7 @@ const generalFaqs: AccordionItemData[] = [
     id: "services-faq-pain",
     title: "Are dental treatments at GuruOm Dental comfortable and pain-free?",
     content: (
-      <p className="text-xs sm:text-sm text-ink-muted leading-relaxed font-body">
+      <p className="text-body font-body text-ink-muted pt-1">
         Yes. We use computerized local anesthesia, gentle ultrasonic instruments, and surgical
         magnification loupes. Our calm operatory atmosphere and gentle clinical technique ensure
         that procedures remain tranquil from start to finish.
@@ -55,7 +53,7 @@ const generalFaqs: AccordionItemData[] = [
     id: "services-faq-same-day",
     title: "Can I begin treatment on the day of my first examination?",
     content: (
-      <p className="text-xs sm:text-sm text-ink-muted leading-relaxed font-body">
+      <p className="text-body font-body text-ink-muted pt-1">
         Yes. In many cases—including teeth cleanings, emergency pain relief, optical 3D scans,
         or routine fillings—treatment can begin immediately following your diagnostic examination if you choose.
       </p>
@@ -65,7 +63,7 @@ const generalFaqs: AccordionItemData[] = [
     id: "services-faq-pricing",
     title: "How are treatment fees structured and presented?",
     content: (
-      <p className="text-xs sm:text-sm text-ink-muted leading-relaxed font-body">
+      <p className="text-body font-body text-ink-muted pt-1">
         We provide written, itemized treatment plans before beginning any clinical procedure. There
         are no hidden sterilization surcharges or unexpected add-ons. Flexible payment and EMI options
         are available for comprehensive procedures.
@@ -76,131 +74,122 @@ const generalFaqs: AccordionItemData[] = [
 
 export default function ServicesPage() {
   return (
-    <main id="main-content" className="bg-white min-h-screen">
-      {/* 1. Page Header */}
-      <PageHeader
-        eyebrow="Our Services"
-        title="Comprehensive Dental Care for Every Smile"
-        description="Every treatment at GuruOm Dental pairs European dental technology with tissue-preserving protocols and transparent care."
-        breadcrumbs={[
-          { label: "Home", href: "/" },
-          { label: "Services" },
-        ]}
-      />
+    <main id="main-content" className="bg-surface min-h-screen">
+      {/* 1. Editorial Page Masthead */}
+      <ServicesHero totalCount={servicesData.length} />
 
-      {/* 2. Intro Statement & Catalog Grid */}
+      {/* 2. Intro Statement & Architectural Catalog Grid */}
       <section
         aria-labelledby="services-catalog-heading"
-        className="py-14 sm:py-16 lg:py-20 bg-white"
+        className="py-16 sm:py-24 bg-white border-b border-line"
       >
         <Container>
-          <div className="max-w-2xl mb-12 sm:mb-16">
-            <Eyebrow variant="dot" color="accent">
-              Clinical Catalog
-            </Eyebrow>
-            <h2
-              id="services-catalog-heading"
-              className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-ink tracking-tight mt-2"
-            >
-              Treatments engineered for longevity.
-            </h2>
-            <p className="text-sm sm:text-base text-ink-muted mt-3 font-body leading-relaxed">
-              Explore our core procedures below. From routine preventive prophylaxis to
-              specialized 3D-guided implant surgery, we treat every patient with unhurried
-              attention and biological preservation.
-            </p>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end pb-10 sm:pb-14 border-b border-line mb-4 md:mb-12">
+            <div className="lg:col-span-7">
+              <p className="font-aileron text-sm sm:text-base font-semibold text-accent-deep mb-2">
+                Clinical Catalog
+              </p>
+              <h2
+                id="services-catalog-heading"
+                className="font-display text-3xl sm:text-4xl lg:text-5xl tracking-[-0.035em] text-ink leading-[1.08]"
+              >
+                Treatments engineered for longevity.
+              </h2>
+            </div>
+            <div className="lg:col-span-5">
+              <p className="text-body text-ink-muted font-body leading-relaxed">
+                Explore our core procedures below. From routine preventive prophylaxis to
+                specialized 3D-guided implant surgery, we treat every patient with unhurried
+                attention and biological preservation.
+              </p>
+            </div>
           </div>
 
           <ServicesCatalogGrid services={servicesData} />
 
           {/* Clinical Disclaimer Notice */}
-          <div className="mt-12 p-4 rounded-2xl bg-surface border border-line text-center text-xs text-ink-muted font-body">
+          <div className="mt-10 sm:mt-14 pt-6 border-t border-line text-xs sm:text-sm text-ink-muted font-body">
             <p>
               <strong className="text-ink font-semibold">Please Note: </strong>
-              {STANDARD_CLINICAL_DISCLAIMER} (Replace with the clinic&apos;s real information)
+              {STANDARD_CLINICAL_DISCLAIMER}
             </p>
           </div>
         </Container>
       </section>
 
-      {/* 3. How a Visit Works (4-Step Strip) */}
+      {/* 3. How a Visit Works (4-Step Dark Editorial Strip) */}
       <ServicesVisitSteps />
 
       {/* 4. General FAQs Accordion */}
       <section
         aria-labelledby="services-faq-heading"
-        className="py-16 sm:py-20 lg:py-24 bg-white"
+        className="py-16 sm:py-24 bg-surface border-b border-line"
       >
-        <Container className="max-w-4xl">
-          <div className="text-center max-w-xl mx-auto mb-12 sm:mb-16">
-            <Eyebrow variant="dot" color="accent" className="justify-center">
+        <Container className="max-w-3xl">
+          <div className="text-center max-w-xl mx-auto mb-10 sm:mb-12">
+            <p className="font-aileron text-sm sm:text-base font-semibold text-accent-deep mb-2">
               Frequently Asked Questions
-            </Eyebrow>
+            </p>
             <h2
               id="services-faq-heading"
-              className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-ink tracking-tight mt-2"
+              className="font-display text-3xl sm:text-4xl lg:text-5xl tracking-[-0.03em] text-ink leading-[1.1]"
             >
               Common questions about care.
             </h2>
-            <p className="text-xs sm:text-sm text-ink-muted mt-3 font-body">
+            <p className="text-body text-ink-muted mt-3 font-body">
               Everything you need to know about scheduling, treatment pathways, and clinic visits.
             </p>
           </div>
 
-          <Accordion items={generalFaqs} defaultOpenId="services-faq-consultation" />
+          <div className="bg-white rounded-2xl p-6 sm:p-8 md:p-10 border border-line">
+            <Accordion
+              items={generalFaqs}
+              defaultOpenId="services-faq-consultation"
+              titleClassName="font-body text-base sm:text-lg font-semibold leading-snug"
+            />
+          </div>
 
-          <div className="mt-10 text-center">
+          <div className="mt-8 text-center">
             <Link
-              href="/pricing"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand hover:underline underline-offset-4"
+              href="/contact"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-accent-deep hover:text-ink underline underline-offset-4 transition-colors min-h-[44px]"
             >
-              <HelpCircle className="w-3.5 h-3.5" />
-              <span>Have questions about fees? View our transparent pricing guide</span>
+              <HelpCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>Contact Us</span>
             </Link>
           </div>
         </Container>
       </section>
 
-      {/* 5. Not sure which treatment you need? CTA Band */}
+      {/* 5. Consultation CTA Band */}
       <section
         aria-labelledby="services-cta-heading"
-        className="py-14 sm:py-16 bg-surface border-t border-line"
+        className="py-20 sm:py-24 bg-brand-dark text-white"
       >
         <Container>
-          <div className="rounded-3xl bg-brand-dark text-white p-8 sm:p-12 lg:p-14 relative overflow-hidden shadow-2xl">
-            {/* Subtle Gradient Glow */}
-            <div
-              className="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-accent/20 blur-3xl pointer-events-none"
-              aria-hidden="true"
-            />
+          <div className="max-w-3xl">
+            <p className="font-aileron text-sm sm:text-base font-semibold text-accent mb-3">
+              Personalized Clinical Triage
+            </p>
+            <h2
+              id="services-cta-heading"
+              className="font-display text-3xl sm:text-5xl tracking-[-0.035em] text-white leading-[1.08]"
+            >
+              Not sure which treatment you need?
+            </h2>
+            <p className="text-body text-white/80 mt-4 font-body leading-relaxed max-w-xl">
+              Book an unhurried consultation. Our dental specialists will examine your teeth,
+              answer your questions, and formulate a step-by-step care plan tailored to you.
+            </p>
 
-            <div className="relative z-10 max-w-2xl">
-              <span className="text-xs font-semibold uppercase tracking-wider text-accent block font-body mb-2">
-                Personalized Clinical Triage
-              </span>
-              <h2
-                id="services-cta-heading"
-                className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-balance leading-tight"
+            <div className="mt-8 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3.5">
+              <Link
+                href="/contact"
+                className="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 py-3 rounded-full bg-accent text-on-accent hover:bg-white hover:text-brand-dark transition-colors font-semibold text-sm sm:text-base"
               >
-                Not sure which treatment you need?
-              </h2>
-              <p className="text-xs sm:text-sm sm:text-base text-white/80 mt-3 font-body leading-relaxed max-w-xl">
-                Book an unhurried consultation. Our dental specialists will examine your teeth,
-                answer your questions, and formulate a step-by-step care plan tailored to you.
-              </p>
-
-              <div className="mt-8 flex flex-wrap items-center gap-4">
-                <Button href="/contact" variant="primary">
-                  Contact Our Clinic
-                </Button>
-                <Link
-                  href="/pricing"
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-white/20 text-xs sm:text-sm font-medium text-white hover:bg-white/10 transition-colors min-h-[44px]"
-                >
-                  <span>Explore Care Plans & Pricing</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              </div>
+                <span>Contact Us</span>
+                <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+              </Link>
             </div>
           </div>
         </Container>

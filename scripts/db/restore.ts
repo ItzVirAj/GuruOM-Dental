@@ -22,6 +22,8 @@ const TABLE_RESTORE_ORDER = [
   "rate_limits",
   "security_events",
   "audit_log",
+  "contact_directory",
+  "contact_metrics",
 ];
 
 const REQUIRED_CONFIRMATION_PHRASE = "CONFIRM RESTORE DEV DATABASE";

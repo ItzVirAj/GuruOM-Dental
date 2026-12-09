@@ -3,6 +3,7 @@ import { fontDisplay, fontBody, fontAileron, fontLeagueSpartan, fontArabicaMenu,
 import SmoothScroll from "@/components/animations/SmoothScroll";
 import { Navbar, Footer } from "@/components/layout";
 import { DevAgentation } from "@/components/dev/DevAgentation";
+import { siteConfig } from "@/data/site";
 import "./globals.css";
 
 export const viewport: Viewport = {
@@ -10,6 +11,8 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteConfig.url),
+  verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
   title: {
     default: "GuruOm Dental | Precision Smile Aesthetics & Implantology",
     template: "%s | GuruOm Dental",

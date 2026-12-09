@@ -1,10 +1,10 @@
 "use client";
 
-import React, { useRef } from "react";
+import React from "react";
+import { motion } from "framer-motion";
 import { Container } from "@/components/ui/Container";
-import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Heart, ShieldCheck, Sparkles, FileCheck2 } from "lucide-react";
-import { gsap, useGSAP } from "@/lib/gsap";
+import { ARCH_VIEWPORT, archTransition } from "@/lib/motion";
 
 const clinicalPillars = [
   {
@@ -42,94 +42,67 @@ const clinicalPillars = [
 ];
 
 export const AboutValues: React.FC = () => {
-  const sectionRef = useRef<HTMLElement>(null);
-
-  useGSAP(
-    () => {
-      const prefersReducedMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-      ).matches;
-      if (prefersReducedMotion || !sectionRef.current) return;
-
-      gsap.fromTo(
-        ".value-card-anim",
-        { opacity: 0, y: 30 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.8,
-          stagger: 0.12,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top 80%",
-            toggleActions: "play none none none",
-            once: true,
-          },
-        }
-      );
-    },
-    { scope: sectionRef }
-  );
-
   return (
-    <section
-      ref={sectionRef}
-      className="relative bg-white py-20 sm:py-28 lg:py-32 border-b border-line/60"
-    >
+    <section className="relative bg-white py-20 sm:py-28 lg:py-32 border-b border-line">
       <Container>
-        {/* Header */}
-        <div className="max-w-3xl mx-auto text-center mb-16 sm:mb-20">
-          <div className="inline-flex justify-center mb-4">
-            <Eyebrow variant="dot" color="brand">
+        {/* Asymmetric Header Spread */}
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={ARCH_VIEWPORT}
+          transition={archTransition(0, 0.72)}
+          className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end pb-10 sm:pb-14 border-b border-line"
+        >
+          <div className="lg:col-span-7">
+            <p className="font-aileron text-sm sm:text-base font-semibold text-accent-deep mb-2">
               Guiding Principles
-            </Eyebrow>
+            </p>
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl tracking-[-0.035em] text-ink leading-[1.08]">
+              The Four Pillars of GuruOm Care
+            </h2>
           </div>
-          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-ink mb-6">
-            The Four Pillars of GuruOm Care
-          </h2>
-          <p className="font-body text-base sm:text-lg text-ink-muted leading-relaxed">
-            Every clinical diagnosis, surgical plan, and restorative design is
-            grounded in medical ethics and genuine patient respect.
-          </p>
-        </div>
+          <div className="lg:col-span-5">
+            <p className="font-body text-body text-ink-muted leading-relaxed">
+              Every clinical diagnosis, surgical plan, and restorative design is
+              grounded in medical ethics and genuine patient respect.
+            </p>
+          </div>
+        </motion.div>
 
-        {/* 4 Pillars Apple Card Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+        {/* Tabular 4-Column Hairline Ledger (Zero Box Chrome) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-line border-b border-line">
           {clinicalPillars.map((pillar, idx) => {
             const Icon = pillar.icon;
             return (
-              <div
-                key={idx}
-                className="value-card-anim group rounded-3xl bg-surface border border-line/70 p-8 shadow-soft hover:shadow-card hover:-translate-y-1 hover:border-accent/40 transition-all duration-300 flex flex-col justify-between"
+              <motion.article
+                key={pillar.number}
+                initial={{ opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={ARCH_VIEWPORT}
+                transition={archTransition(idx * 0.07, 0.65)}
+                className="group py-8 md:py-10 md:px-6 lg:px-7 first:md:pl-0 last:md:pr-0 flex flex-col justify-between gap-8"
               >
                 <div>
-                  {/* Top Bar with Number & Icon */}
-                  <div className="flex items-center justify-between mb-8">
-                    <span className="font-mono text-xs font-bold text-ink-muted">
+                  <div className="flex items-center justify-between mb-6 pb-4 border-b border-line/60">
+                    <span className="font-display text-2xl text-ink-muted group-hover:text-accent-deep transition-colors">
                       {pillar.number}
                     </span>
-                    <div className="w-12 h-12 rounded-2xl bg-white text-brand border border-line/70 flex items-center justify-center shadow-xs group-hover:scale-105 group-hover:text-accent group-hover:border-accent/30 transition-all">
-                      <Icon className="w-6 h-6" />
-                    </div>
+                    <Icon className="w-5 h-5 text-brand group-hover:text-accent-deep transition-colors" aria-hidden="true" />
                   </div>
 
-                  {/* Title */}
-                  <h3 className="font-display text-xl sm:text-2xl font-bold text-ink mb-3 tracking-tight">
+                  <h3 className="font-display text-2xl tracking-[-0.02em] text-ink mb-3">
                     {pillar.title}
                   </h3>
 
-                  {/* Description */}
-                  <p className="font-body text-sm text-ink-muted leading-relaxed mb-6">
+                  <p className="font-body text-sm sm:text-base text-ink-muted leading-relaxed">
                     {pillar.description}
                   </p>
                 </div>
 
-                {/* Bottom Tag */}
-                <div className="pt-4 border-t border-line/60 text-xs font-semibold text-accent-deep">
+                <p className="font-aileron text-xs sm:text-sm font-semibold text-accent-deep pt-4 border-t border-line/60">
                   {pillar.accent}
-                </div>
-              </div>
+                </p>
+              </motion.article>
             );
           })}
         </div>

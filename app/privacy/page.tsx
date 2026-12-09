@@ -4,7 +4,7 @@ import { privacyPolicyData } from "@/data/legal";
 import { LegalLayout } from "@/components/sections/legal";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | GuruOm Dental",
+  title: "Privacy Policy",
   description:
     "Learn how GuruOm Dental protects your confidentiality, handles online appointment inquiries, and complies with healthcare data privacy standards.",
   alternates: {

@@ -1,160 +1,106 @@
 "use client";
 
-import React, { useRef } from "react";
+import React from "react";
 import Link from "next/link";
-import {
-  Stethoscope,
-  Sparkles,
-  Smile,
-  ShieldCheck,
-  Activity,
-  Palette,
-  Heart,
-  Clock,
-  ArrowUpRight,
-  CheckCircle2,
-} from "lucide-react";
+import { motion } from "framer-motion";
+import { ArrowUpRight, Clock } from "lucide-react";
 import { SmartImage } from "@/components/ui/SmartImage";
-import { Badge } from "@/components/ui/Badge";
-import { IconCircle } from "@/components/ui/IconCircle";
 import { ServiceItem } from "@/data/services";
-import { gsap, useGSAP } from "@/lib/gsap";
-
-const iconMap: Record<string, React.ElementType> = {
-  Stethoscope,
-  Sparkles,
-  Smile,
-  ShieldCheck,
-  Activity,
-  Palette,
-  Heart,
-  Clock,
-};
+import { ARCH_VIEWPORT, archTransition } from "@/lib/motion";
 
 export interface ServicesCatalogGridProps {
   services: ServiceItem[];
 }
 
 export function ServicesCatalogGrid({ services }: ServicesCatalogGridProps) {
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  useGSAP(
-    () => {
-      if (!containerRef.current) return;
-      const prefersReducedMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-      ).matches;
-      if (prefersReducedMotion) return;
-
-      const cards = containerRef.current.querySelectorAll(".service-catalog-card");
-      gsap.fromTo(
-        cards,
-        { opacity: 0, y: 28 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.65,
-          stagger: 0.08,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: containerRef.current,
-            start: "top 85%",
-          },
-        }
-      );
-    },
-    { scope: containerRef, dependencies: [services] }
-  );
-
   return (
-    <div
-      ref={containerRef}
-      className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8"
-    >
-      {services.map((service, index) => {
-        const Icon = iconMap[service.icon] || Sparkles;
-
-        return (
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-0 md:gap-x-10 md:gap-y-12">
+      {services.map((service, index) => (
+        <motion.div
+          key={service.slug}
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={ARCH_VIEWPORT}
+          transition={archTransition((index % 2) * 0.08, 0.65)}
+          whileTap={{ scale: 0.99 }}
+          className="min-w-0"
+        >
           <Link
-            key={service.slug}
             href={`/services/${service.slug}`}
-            className="service-catalog-card group flex flex-col justify-between rounded-3xl bg-white border border-line p-6 sm:p-7 shadow-soft transition-all duration-300 hover:border-brand/40 hover:-translate-y-1 hover:shadow-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
+            className="group grid grid-cols-[100px_minmax(0,1fr)_auto] items-center gap-4 py-5 border-b border-line md:flex md:flex-col md:justify-between md:items-stretch md:gap-0 md:h-full md:py-0 md:pb-8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-deep focus-visible:ring-offset-4"
           >
             <div>
-              {/* Top Image Container */}
-              <div className="relative w-full aspect-[16/10] rounded-2xl overflow-hidden mb-6 bg-surface-alt">
+              {/* Unobstructed Clinical Plate */}
+              <div className="relative w-[100px] h-[112px] shrink-0 md:w-full md:h-auto md:aspect-[16/10] rounded-xs md:rounded-sm overflow-hidden bg-surface-alt md:mb-5 border-b-2 md:border-b-[3px] border-transparent group-hover:border-accent transition-colors duration-200">
                 <SmartImage
                   slot={service.imageSlot}
                   ratio="16/10"
                   alt={service.title}
-                  className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                  className="h-full transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                 />
-
-                {/* Number Badge */}
-                <div className="absolute top-3.5 right-3.5 z-10">
-                  <Badge variant="accent" size="sm">
-                    {String(index + 1).padStart(2, "0")}
-                  </Badge>
-                </div>
-
-                {/* Overlapping IconCircle */}
-                <div className="absolute bottom-3.5 left-3.5 z-10 pointer-events-none">
-                  <IconCircle
-                    variant="white"
-                    size="md"
-                    className="shadow-soft border border-line"
-                  >
-                    <Icon className="w-5 h-5 text-brand" aria-hidden="true" />
-                  </IconCircle>
-                </div>
               </div>
 
-              {/* Service Title */}
-              <h3 className="font-display text-xl sm:text-2xl font-bold text-ink group-hover:text-brand transition-colors duration-200">
+              {/* Mobile-condensed Meta + Desktop Editorial Title */}
+              <div className="hidden md:flex items-center justify-between gap-4 text-xs font-body text-ink-muted mb-2.5">
+                <span className="font-semibold text-accent-deep">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <Clock className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>{service.duration}</span>
+                </span>
+              </div>
+
+              <h3 className="hidden md:block font-display text-2xl lg:text-[1.75rem] tracking-[-0.025em] text-ink group-hover:text-accent-deep transition-colors duration-200">
                 {service.title}
               </h3>
 
-              {/* Short Description */}
-              <p className="text-xs sm:text-sm text-ink-muted mt-2.5 leading-relaxed font-body line-clamp-2">
+              <p className="hidden md:block text-body text-ink-muted mt-2.5 line-clamp-2 font-body">
                 {service.shortDescription}
               </p>
 
-              {/* Key Highlights */}
-              <ul className="mt-4 space-y-1.5 pt-4 border-t border-line/60">
-                {service.features.slice(0, 3).map((feat, i) => (
+              {/* Key Highlights (Desktop) */}
+              <ul className="hidden md:grid grid-cols-1 gap-1.5 mt-5 pt-4 border-t border-line/70">
+                {service.features.slice(0, 3).map((feat) => (
                   <li
-                    key={i}
-                    className="flex items-center gap-2 text-xs text-ink/80 font-body"
+                    key={feat}
+                    className="flex items-center gap-2.5 text-sm text-ink/85 font-body"
                   >
-                    <CheckCircle2
-                      className="w-3.5 h-3.5 text-brand shrink-0"
-                      aria-hidden="true"
-                    />
+                    <span className="w-1.5 h-1.5 rounded-full bg-accent shrink-0" aria-hidden="true" />
                     <span className="truncate">{feat}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            {/* Bottom Meta & Arrow */}
-            <div className="pt-6 mt-6 border-t border-line/60 flex items-center justify-between">
-              <div>
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted block font-body">
-                  Duration: {service.duration}
-                </span>
-                <span className="text-xs font-bold text-brand font-display">
-                  {service.startingPrice}
-                </span>
-              </div>
+            {/* Mobile Middle Column Copy */}
+            <div className="min-w-0 md:hidden">
+              <p className="text-xs font-semibold text-accent-deep font-aileron mb-0.5">
+                {service.duration}
+              </p>
+              <h3 className="font-display text-[1.22rem] leading-tight text-ink group-hover:text-accent-deep transition-colors">
+                {service.title}
+              </h3>
+              <p className="text-sm text-ink-muted line-clamp-2 mt-1 leading-snug font-body">
+                {service.shortDescription}
+              </p>
+            </div>
 
-              <div className="w-9 h-9 rounded-full bg-surface-alt border border-line flex items-center justify-center text-brand group-hover:bg-brand group-hover:text-white group-hover:border-brand transition-all duration-300">
-                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-              </div>
+            {/* Action Cue */}
+            <div className="shrink-0 md:flex md:items-center md:justify-between md:pt-5 md:mt-6 md:border-t md:border-line/70">
+              <span className="hidden md:inline text-sm font-semibold text-ink group-hover:text-accent-deep transition-colors font-body">
+                Explore treatment
+              </span>
+              <span
+                className="w-9 h-9 rounded-full border border-line bg-white md:bg-surface flex items-center justify-center text-ink group-hover:bg-brand-dark group-hover:text-white group-hover:border-brand-dark transition-colors duration-200"
+                aria-hidden="true"
+              >
+                <ArrowUpRight className="w-4 h-4" />
+              </span>
             </div>
           </Link>
-        );
-      })}
+        </motion.div>
+      ))}
     </div>
   );
 }
-

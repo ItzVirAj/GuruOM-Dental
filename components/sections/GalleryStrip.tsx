@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowRight, Pause, Play, X } from "lucide-react";
 import { CloudinaryImage } from "@/components/ui/CloudinaryImage";
 import { SmartImage } from "@/components/ui";
 import { galleryContent, GalleryItem } from "@/data/home";
+import { ARCH_VIEWPORT, archTransition } from "@/lib/motion";
 
 export interface GalleryStripProps {
   content?: typeof galleryContent;
@@ -58,32 +59,48 @@ function PlateCard({
   item,
   sizes,
   tabIndex,
+  animateIndex,
   onSelect,
 }: {
   item: GalleryItem;
   sizes: string;
   tabIndex?: number;
+  animateIndex?: number;
   onSelect: () => void;
 }) {
-  return (
-    <article className="clinic-plate">
-      <button
-        type="button"
-        className="clinic-plate-trigger"
-        tabIndex={tabIndex}
-        onClick={onSelect}
-        aria-label={`Inspect ${item.title}`}
-      >
-        <div className="clinic-plate-frame">
-          <PlateImage item={item} sizes={sizes} />
-        </div>
-        <div className="clinic-plate-meta">
-          <h3 className="clinic-plate-name">{item.title}</h3>
-          {item.label && <span className="clinic-plate-tag">{item.label}</span>}
-        </div>
-      </button>
-    </article>
+  const cardBody = (
+    <button
+      type="button"
+      className="clinic-plate-trigger"
+      tabIndex={tabIndex}
+      onClick={onSelect}
+      aria-label={`Inspect ${item.title}`}
+    >
+      <div className="clinic-plate-frame">
+        <PlateImage item={item} sizes={sizes} />
+      </div>
+      <div className="clinic-plate-meta">
+        <h3 className="clinic-plate-name">{item.title}</h3>
+        {item.label && <span className="clinic-plate-tag">{item.label}</span>}
+      </div>
+    </button>
   );
+
+  if (typeof animateIndex === "number") {
+    return (
+      <motion.article
+        className="clinic-plate"
+        initial={{ opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={ARCH_VIEWPORT}
+        transition={archTransition((animateIndex % 4) * 0.07, 0.65)}
+      >
+        {cardBody}
+      </motion.article>
+    );
+  }
+
+  return <article className="clinic-plate">{cardBody}</article>;
 }
 
 export function GalleryStrip({
@@ -226,14 +243,25 @@ export function GalleryStrip({
       aria-labelledby={headingId}
     >
       <div className="clinic-gallery-head">
-        <div>
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={ARCH_VIEWPORT}
+          transition={archTransition(0, 0.72)}
+        >
           <p className="clinic-gallery-kicker">{content.eyebrow}</p>
           <h2 id={headingId} className="clinic-gallery-title">
             {content.title}
           </h2>
-        </div>
+        </motion.div>
 
-        <div className="clinic-gallery-aside">
+        <motion.div
+          className="clinic-gallery-aside"
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={ARCH_VIEWPORT}
+          transition={archTransition(0.12, 0.68)}
+        >
           <p className="clinic-gallery-summary">{content.subtitle}</p>
           {isSlider && (
             <div className="clinic-gallery-controls">
@@ -271,13 +299,17 @@ export function GalleryStrip({
               </span>
             </div>
           )}
-        </div>
+        </motion.div>
       </div>
 
       {isSlider ? (
-        <div
+        <motion.div
           ref={sliderRef}
           className="clinic-gallery-slider"
+          initial={{ opacity: 0, x: 24 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={ARCH_VIEWPORT}
+          transition={archTransition(0.1, 0.85)}
           onPointerEnter={() => setHovered(true)}
           onPointerLeave={() => setHovered(false)}
           onFocusCapture={() => setFocusWithin(true)}
@@ -311,7 +343,7 @@ export function GalleryStrip({
               ))}
             </div>
           </motion.div>
-        </div>
+        </motion.div>
       ) : (
         <div className="clinic-gallery-grid">
           {items.map((item, index) => (
@@ -319,6 +351,7 @@ export function GalleryStrip({
               key={item.id}
               item={item}
               sizes={gridSizes}
+              animateIndex={index}
               onSelect={() => setActiveIndex(index)}
             />
           ))}

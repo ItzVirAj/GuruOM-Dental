@@ -5,7 +5,6 @@ import {
   CheckCircle2,
   Clock,
   Sparkles,
-  Phone,
   ArrowRight,
   ShieldAlert,
   UserCheck,
@@ -41,7 +40,7 @@ export async function generateMetadata({
   if (!service) return { title: "Service Not Found" };
 
   return {
-    title: `${service.title} | GuruOm Dental`,
+    title: service.title,
     description: service.seoDescription || service.shortDescription,
     openGraph: {
       title: `${service.title} | GuruOm Dental Ahilyanagar`,
@@ -317,31 +316,19 @@ export default async function ServiceDetailPage({
                   </div>
 
                   <p className="text-[11px] text-ink-muted/80 font-body italic pt-1">
-                    *Placeholder fee note: Final fee is determined during examination. See{" "}
-                    <Link href="/pricing" className="text-brand underline hover:text-brand-dark">
-                      our pricing guide
-                    </Link>
-                    .
+                    For a fee estimate, use the branch numbers on the Contact Us page.
                   </p>
                 </div>
 
                 {/* Action Buttons */}
                 <div className="space-y-3 pt-2">
                   <Button
-                    href={`/appointment?service=${service.slug}`}
+                    href="/contact"
                     variant="primary"
                     className="w-full justify-center shadow-md min-h-[48px]"
                   >
-                    Book this treatment
+                    Contact Us
                   </Button>
-
-                  <a
-                    href={`tel:${siteConfig.phone.replace(/[\s\-\(\)]/g, "")}`}
-                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-full border border-line bg-white hover:bg-black/5 text-ink text-xs font-semibold transition-colors min-h-[44px]"
-                  >
-                    <Phone className="w-3.5 h-3.5 text-brand" />
-                    <span>Call {siteConfig.phone}</span>
-                  </a>
                 </div>
               </div>
 
@@ -538,7 +525,6 @@ export default async function ServiceDetailPage({
 
       {/* 5. Mobile Sticky Booking Bar */}
       <ServiceStickyBar
-        slug={service.slug}
         title={service.title}
         startingPrice={service.startingPrice}
       />

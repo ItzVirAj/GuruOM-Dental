@@ -1,19 +1,18 @@
 import React from "react";
 import { Phone, Mail, Building2, MapPin, Sparkles } from "lucide-react";
-import { labs, type LabLocation } from "@/data/labs";
-import { siteConfig } from "@/data/site";
+import type { ContactCard, ContactDirectory } from "@/data/contact-directory";
 import { Container } from "@/components/ui/Container";
 
 interface LocationCardProps {
-  location: LabLocation;
+  location: ContactCard;
   badgeLabel: string;
   isPrimaryLab?: boolean;
 }
 
 function LocationCard({ location, badgeLabel, isPrimaryLab = false }: LocationCardProps) {
-  const phone = location.phone || siteConfig.phone;
+  const phone = location.phone;
   const rawPhone = phone.replace(/[^+\d]/g, "");
-  const email = location.email || siteConfig.email;
+  const email = location.email;
 
   return (
     <article
@@ -58,6 +57,8 @@ function LocationCard({ location, badgeLabel, isPrimaryLab = false }: LocationCa
             {location.tagline}
           </p>
         )}
+        {location.address && <p className="text-sm text-ink-muted">{location.address}</p>}
+        {location.hours && <p className="text-sm text-ink-muted">{location.hours}</p>}
       </div>
 
       {/* Contact Channels: Mobile & Mail */}
@@ -73,6 +74,7 @@ function LocationCard({ location, badgeLabel, isPrimaryLab = false }: LocationCa
             </span>
             <a
               href={`tel:${rawPhone}`}
+              data-call-branch={location.id}
               className="text-sm sm:text-base font-semibold text-ink hover:text-brand transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded-sm truncate block"
               aria-label={`Call ${location.name} at ${phone}`}
             >
@@ -104,71 +106,34 @@ function LocationCard({ location, badgeLabel, isPrimaryLab = false }: LocationCa
   );
 }
 
-export function LabsContactView() {
-  const precisionLabs = labs.filter((l) => l.type === "lab");
-  const serviceAreas = labs.filter((l) => l.type === "service");
-
+export function LabsContactView({ directory }: { directory: ContactDirectory }) {
   return (
-    <section aria-label="Labs and Service Areas Directory" className="py-12 sm:py-16 md:py-20 bg-surface">
+    <section aria-label="Contact directory" className="py-12 sm:py-16 md:py-20 bg-surface">
       <Container>
         <div className="space-y-16 sm:space-y-20">
-          {/* Section 1: In-House Digital Precision Labs */}
-          <div className="space-y-8">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-line pb-4">
-              <div>
-                <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-brand mb-2">
-                  <Building2 className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Precision Facilities</span>
+          {(["lab", "service"] as const).map(type => {
+            const group = directory[type];
+            const cards = directory.cards.filter(card => card.type === type);
+            if (!cards.length) return null;
+            const Icon = type === "lab" ? Building2 : MapPin;
+            return (
+              <section key={type} className="space-y-8">
+                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-line pb-4">
+                  <div>
+                    <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-accent mb-2">
+                      <Icon className="w-3.5 h-3.5" aria-hidden="true" />
+                      {group.eyebrow}
+                    </div>
+                    <h2 className="font-display font-bold text-2xl sm:text-3xl text-ink">{group.title}</h2>
+                  </div>
+                  <p className="text-xs sm:text-sm text-ink-muted max-w-md">{group.description}</p>
                 </div>
-                <h2 className="font-display font-bold text-2xl sm:text-3xl text-ink tracking-tight">
-                  In-House Digital Precision Labs
-                </h2>
-              </div>
-              <p className="text-xs sm:text-sm text-ink-muted font-body max-w-md">
-                Direct mobile and email contact for CAD/CAM milling, 3D printing, and prosthetics fabrication facilities.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-              {precisionLabs.map((lab) => (
-                <LocationCard
-                  key={lab.id}
-                  location={lab}
-                  badgeLabel="Digital Lab"
-                  isPrimaryLab={true}
-                />
-              ))}
-            </div>
-          </div>
-
-          {/* Section 2: Regional Service & Delivery Hubs */}
-          <div className="space-y-8">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-line pb-4">
-              <div>
-                <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-brand mb-2">
-                  <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Regional Network</span>
+                <div className={type === "lab" ? "grid gap-6 md:grid-cols-2 lg:grid-cols-3" : "grid gap-5 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"}>
+                  {cards.map(card => <LocationCard key={card.id} location={card} badgeLabel={group.badge} isPrimaryLab={type === "lab"} />)}
                 </div>
-                <h2 className="font-display font-bold text-2xl sm:text-3xl text-ink tracking-tight">
-                  Regional Clinical Service Areas
-                </h2>
-              </div>
-              <p className="text-xs sm:text-sm text-ink-muted font-body max-w-md">
-                Dedicated regional service desks coordinating doctor intake, scheduled pickups, and delivery across Maharashtra.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6">
-              {serviceAreas.map((area) => (
-                <LocationCard
-                  key={area.id}
-                  location={area}
-                  badgeLabel="Service Hub"
-                  isPrimaryLab={false}
-                />
-              ))}
-            </div>
-          </div>
+              </section>
+            );
+          })}
         </div>
       </Container>
     </section>
@@ -176,4 +141,3 @@ export function LabsContactView() {
 }
 
 export default LabsContactView;
-

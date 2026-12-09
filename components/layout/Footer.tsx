@@ -2,15 +2,17 @@
 
 import { useSyncExternalStore } from "react";
 import Link from "next/link";
+import { motion } from "framer-motion";
 import { ArrowUpRight, MapPin } from "lucide-react";
 import { Container, NewsletterForm } from "@/components/ui";
 import { siteConfig } from "@/data/site";
+import { ARCH_VIEWPORT_LOW, archTransition } from "@/lib/motion";
 
 const clinicLinks = [
   { label: "Home", href: "/" },
   { label: "About us", href: "/about" },
   { label: "Services", href: "/services" },
-  { label: "Contact", href: "/contact" },
+  { label: "Contact Us", href: "/contact" },
 ];
 
 const resourceLinks = [
@@ -34,7 +36,13 @@ export function Footer() {
     >
       <Container className="pt-12 sm:pt-16 pb-10 sm:pb-12">
         {/* 1. Brand Masthead */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 border-b border-line">
+        <motion.div
+          initial={{ opacity: 0.35, y: 8 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={ARCH_VIEWPORT_LOW}
+          transition={archTransition(0, 0.45)}
+          className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 border-b border-line"
+        >
           <div>
             <Link
               href="/"
@@ -52,10 +60,16 @@ export function Footer() {
             <p>{siteConfig.workingHours.weekdays}</p>
             <p className="mt-0.5">{siteConfig.workingHours.saturday}</p>
           </div>
-        </div>
+        </motion.div>
 
         {/* 2. Navigation, Front Desk & Newsletter */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 py-10 lg:py-14 border-b border-line items-start">
+        <motion.div
+          initial={{ opacity: 0.35, y: 8 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={ARCH_VIEWPORT_LOW}
+          transition={archTransition(0.06, 0.45)}
+          className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 py-10 lg:py-14 border-b border-line items-start"
+        >
           {/* Navigation & Direct Front Desk Links */}
           <div className="order-2 lg:order-1 lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-8">
             <nav aria-label="Clinic navigation">
@@ -93,20 +107,12 @@ export function Footer() {
             <div className="col-span-2 sm:col-span-1 pt-6 border-t border-line sm:pt-0 sm:border-t-0">
               <h2 className="text-sm font-semibold text-ink mb-3">Front desk</h2>
               <div className="space-y-1 text-sm">
-                <a
-                  href={`tel:${siteConfig.phone.replace(/\s+/g, "")}`}
+                <Link
+                  href="/contact"
                   className="inline-flex items-center min-h-[40px] font-semibold text-ink hover:text-accent-deep transition-colors"
                 >
-                  {siteConfig.phone}
-                </a>
-                <div>
-                  <a
-                    href={`mailto:${siteConfig.email}`}
-                    className="inline-flex items-center min-h-[40px] text-ink-muted hover:text-ink transition-colors break-all"
-                  >
-                    {siteConfig.email}
-                  </a>
-                </div>
+                  Contact Us
+                </Link>
                 <p className="pt-1 text-xs text-ink-muted sm:hidden">
                   {siteConfig.workingHours.weekdays}
                 </p>
@@ -124,10 +130,16 @@ export function Footer() {
             </p>
             <NewsletterForm variant="light" buttonText="Subscribe" />
           </div>
-        </div>
+        </motion.div>
 
         {/* 3. Clinic Address & Social Links */}
-        <div className="py-7 border-b border-line flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <motion.div
+          initial={{ opacity: 0.35, y: 8 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={ARCH_VIEWPORT_LOW}
+          transition={archTransition(0.1, 0.45)}
+          className="py-7 border-b border-line flex flex-col md:flex-row md:items-center justify-between gap-6"
+        >
           <div className="max-w-xl">
             <p className="text-sm text-ink-muted leading-relaxed">
               {siteConfig.address.full}
@@ -146,7 +158,8 @@ export function Footer() {
           </div>
 
           <div className="flex items-center gap-3" aria-label="Social media channels">
-            <a
+            <motion.a
+              whileTap={{ scale: 0.94 }}
               href={siteConfig.socials.instagram}
               target="_blank"
               rel="noopener noreferrer"
@@ -158,9 +171,10 @@ export function Footer() {
                 <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
                 <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
               </svg>
-            </a>
+            </motion.a>
 
-            <a
+            <motion.a
+              whileTap={{ scale: 0.94 }}
               href={siteConfig.socials.youtube}
               target="_blank"
               rel="noopener noreferrer"
@@ -170,9 +184,10 @@ export function Footer() {
               <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
               </svg>
-            </a>
+            </motion.a>
 
-            <a
+            <motion.a
+              whileTap={{ scale: 0.94 }}
               href={siteConfig.socials.whatsapp}
               target="_blank"
               rel="noopener noreferrer"
@@ -182,9 +197,10 @@ export function Footer() {
               <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M20.52 3.48A11.93 11.93 0 0 0 12.06 0C5.46 0 .09 5.37.09 11.97c0 2.11.55 4.16 1.6 5.97L0 24l6.23-1.63a11.9 11.9 0 0 0 5.83 1.51h.01c6.6 0 11.97-5.37 11.97-11.97 0-3.2-.1.25-1.25-4.44-3.52-6.43zm-8.46 18.36h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.74.98 1-3.65-.24-.38a9.92 9.92 0 0 1-1.52-5.23c0-5.48 4.46-9.94 9.95-9.94 2.65 0 5.15 1.03 7.03 2.91a9.88 9.88 0 0 1 2.91 7.03c0 5.49-4.47 9.94-9.96 9.94z" />
               </svg>
-            </a>
+            </motion.a>
 
-            <a
+            <motion.a
+              whileTap={{ scale: 0.94 }}
               href={siteConfig.socials.facebook}
               target="_blank"
               rel="noopener noreferrer"
@@ -194,9 +210,9 @@ export function Footer() {
               <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
               </svg>
-            </a>
+            </motion.a>
           </div>
-        </div>
+        </motion.div>
 
         {/* 4. Legal Strip */}
         <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-ink-muted">

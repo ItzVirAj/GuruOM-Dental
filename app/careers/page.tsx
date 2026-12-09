@@ -15,7 +15,7 @@ import { careerValues, hiringSteps, openings } from "@/data/careers";
 import { siteConfig } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "Careers & Clinical Opportunities | GuruOm Dental",
+  title: "Careers & Clinical Opportunities",
   description:
     "Explore clinical and patient-care opportunities at GuruOm Dental in Ahilyanagar. Learn about our values, hiring process, and practice standards.",
   openGraph: {
@@ -117,11 +117,11 @@ export default function CareersPage() {
 
         <div className="pt-2">
           <Button
-            href={`/contact?reason=careers&role=${item.slug}`}
+            href="/contact"
             variant="primary"
             size="sm"
           >
-            Apply for this role
+            Contact Us
           </Button>
         </div>
       </div>
@@ -268,11 +268,11 @@ export default function CareersPage() {
                 </p>
                 <div className="pt-2">
                   <Button
-                    href="/contact?reason=careers"
+                    href="/contact"
                     variant="primary"
                     size="md"
                   >
-                    Send general careers enquiry
+                    Contact Us
                   </Button>
                 </div>
               </div>
